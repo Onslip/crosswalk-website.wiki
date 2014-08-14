@@ -3,7 +3,7 @@
 ## New Features
 
 * Rebased to [Chromium 37.0.2062.20] (http://www.chromestatus.com/features) which brings:
-   * <dialog> element
+   * /<dialog/> element
    * CSS Shapes Module Level 1
    * Navigator.hardwareConcurrency
    * NavigatorLanguage: navigator.languages and languagechange event
