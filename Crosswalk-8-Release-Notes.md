@@ -3,7 +3,7 @@
 ## New Features
 
 * Rebased to [Chromium 37.0.2062.20] (http://www.chromestatus.com/features) which brings:
-   * /<dialog/> element
+   * &#60;dialog&#62; element
    * CSS Shapes Module Level 1
    * Navigator.hardwareConcurrency
    * NavigatorLanguage: navigator.languages and languagechange event
@@ -14,25 +14,23 @@
 
 #### Android
 
-* Support Copy/Paste
+* Support for Copy/Paste
 * W3C Gamepad API 
 * Pluggable extensions for embedding API users (docs?)
-* Provide embedding API for Crosswalk: step 2
-* Bulk Data Transmission API (doc?)
-* Support http://w3c.github.io/manifest/ for packaging tool
-
-[XWALK-428] - [Tizen] Alarms API
-[XWALK-432] - [Tizen] NFC API
-[XWALK-1065] - [Tizen][IVI] Bluetooth API
-[XWALK-1071] - [Tizen][IVI] Filesystem API
-[XWALK-1150] - [Tizen] Splash screen support
-[XWALK-1195] - [Tizen] DLNA Media Renderer API
-[XWALK-1330] - [Tizen][IVI] Audio System/Control API
-[XWALK-1513] - [Feature] 0710.The WRT MUST NOT include any mechanism disabling the security policy checks.
-[XWALK-1877] - WebAPI needed for Single Signon
-[XWALK-2028] - Do not use Crosswalk daemon when installing webapps
-[XWALK-2029] - Use Tizen application database to store application data for WebApps
-[XWALK-2246] - [Tizen] Crosswalk web application should be launched by system application manager.
+* Embedding API v2.1 (docs?)
+* Bulk Data Transmission API (docs?)
 
 ## Notable bug fixes
 
+[XWALK-1037] - Open web pages in default browser instead of in-app browsing
+[XWALK-1348] - Fail to get correct value of “client.statusText” when running “WebAPI/xmlhttprequest” on Android OS
+[XWALK-1408] - Resource timing data contains negative values when running “Use Case/ResourceTiming” on Android OS
+[XWALK-1833] - [REG]Crosswalk crashed when running “WebAPI/getUserMedia” component on Android OS
+[XWALK-1931] - [REG] Webapp 100% crashes on Android Crosswalk if no SD card on test device
+[XWALK-1952] - Native filesystem API initialize crash for cordova
+[XWALK-1970] - XWalkView shows a white background momentarily as the app starts and stops from the task switcher
+[XWALK-2010] - Hook the native destroying into GC
+[XWALK-2053] - "version" field in manifest should not be mandatory and should be renamed to "xwalk_version"
+[XWALK-2059] - The scroll experience is poor when scrolling a rich and long page
+[XWALK-2135] - [Android] make apk doesn't take alias password as argument
+[XWALK-2292] - App goes into full screen mode after switching from Android task manager
