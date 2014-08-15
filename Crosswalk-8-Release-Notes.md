@@ -16,7 +16,7 @@
 
 * Support for Copy/Paste
 * [W3C Gamepad API] (http://www.w3.org/TR/gamepad/) 
-* Pluggable extensions for embedding API users (docs?)
+* Pluggable extensions for embedding API users
 * [Embedding API v2.1] (https://crosswalk-project.org/apis/embeddingapidocs_v2/reference/org/xwalk/core/package-summary.html)
 * ~30% performance improvement when transferring large blocks of data with extensions
 
