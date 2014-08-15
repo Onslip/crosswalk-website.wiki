@@ -8,14 +8,14 @@
    * Navigator.hardwareConcurrency
    * NavigatorLanguage: navigator.languages and languagechange event
    * Subpixels font scaling
-   * Web Crypto API
+   * [Web Crypto API] (http://www.w3.org/TR/WebCryptoAPI/)
 
 * Initial support of http://w3c.github.io/manifest/ 
 
 #### Android
 
 * Support for Copy/Paste
-* [W3C Gamepad API] (http://www.w3.org/TR/gamepad/) 
+* [W3C Gamepad API] (http://www.w3.org/TR/gamepad/) (on devices that support the related events in DeviceMotion API - so far tested on Nexus 7 and Nexus 5)
 * Pluggable extensions for embedding API users
 * [Embedding API v2.1] (https://crosswalk-project.org/apis/embeddingapidocs_v2/reference/org/xwalk/core/package-summary.html)
 * ~30% performance improvement when transferring large blocks of data with extensions
