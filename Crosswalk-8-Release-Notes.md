@@ -18,7 +18,7 @@
 * [W3C Gamepad API] (http://www.w3.org/TR/gamepad/) 
 * Pluggable extensions for embedding API users (docs?)
 * [Embedding API v2.1] (https://crosswalk-project.org/apis/embeddingapidocs_v2/reference/org/xwalk/core/package-summary.html)
-* Bulk Data Transmission API (docs?)
+* ~30% performance improvement when transferring large blocks of data with extensions
 
 ## Notable bug fixes
 
