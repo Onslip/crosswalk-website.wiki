@@ -16,7 +16,7 @@
 
 * Support for Copy/Paste
 * [W3C Gamepad API] (http://www.w3.org/TR/gamepad/) (on devices that support it in the [MotionEvent API](http://developer.android.com/reference/android/view/MotionEvent.html) - so far tested on Nexus 7 and Nexus 5 with Android 4.4.2)
-* Pluggable extensions for embedded Crosswalk (XWalkView)
+* Pluggable extensions for embedded Crosswalk 
 * [Embedding API v2.1] (https://crosswalk-project.org/apis/embeddingapidocs_v2/reference/org/xwalk/core/package-summary.html)
 * ~30% performance improvement when transferring large blocks of data with extensions
 
