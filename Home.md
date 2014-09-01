@@ -13,6 +13,7 @@ out of the wiki and planted in the higher level documentation under either [Docu
 * [Experimental JS APIs](wiki/Experimental-APIs)
 * [Crosswalk Extensions](wiki/Crosswalk-Extensions)
 * [Remote Debugging on Android] (wiki/Remote-Debugging-on-Android)
+* [Remote Debugging Tizen Crosswalk App With Chrome Developer Tools](wiki/Remote-Debugging-Tizen-Crosswalk-App-With-Chrome-Developer-Tools)
 * [Release Dates](wiki/Release-dates)
 * [Crosswalk 1 release notes] (wiki/Crosswalk-1-release-notes)
 * [Crosswalk 2 release notes] (wiki/Crosswalk-2-release-notes)
