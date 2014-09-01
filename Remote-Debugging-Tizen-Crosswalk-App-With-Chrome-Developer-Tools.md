@@ -1,13 +1,13 @@
 Today Developer Tools front-end can attach to a remotely running Tizen Crosswalk application for debugging. For this scenario to work, you should start your remote Tizen application enabling remote debugging. Generally, there are two steps. First open the remote-debugging-mode of xwalk service. Then make the specified Crosswalk application debuggable. The follow are the detail steps.
 
-1The remote-debugging-mode of xwalk service with the specified port can be opened by the either following  methods:
+(1) The remote-debugging-mode of xwalk service with the specified port can be opened by the either following  methods:
 
 Using ”xwalkctl -d PORT_NUMBER“ to enable/disable remote-debugging-mode. This is the recommend method. 
 Usage:
 
 <pre>
 xwalkctl -d 9222 #enabled remote debugging at port '9222', and '9222' can be replaced by any other available port.
-xwalkctl -d 0 #disable remote debugging.
+xwalkctl -d 0    #disable remote debugging.
 </pre>
 
 Or， you can modify xwalk service configure file and restart xwalk service.
@@ -16,7 +16,7 @@ Add the remote-debugging-port command line switch:
 to "/usr/lib/systemd/user/xwalk.service" and restart the xwalk service.
 
 
-2 After remote-debugging-mode of xwalk is opened, you can enable remote debugging for an application with 
+(2) After remote-debugging-mode of xwalk is opened, you can enable remote debugging for an application with 
 command:
 
 <pre>
