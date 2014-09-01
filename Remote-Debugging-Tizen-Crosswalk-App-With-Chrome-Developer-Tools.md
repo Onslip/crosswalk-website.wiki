@@ -6,7 +6,7 @@ Using ”xwalkctl -d PORT_NUMBER“ to enable/disable remote-debugging-mode. Thi
 Usage:
 
 <pre>
-xwalkctl -d 9222 #enabled remote debugging at port '9222', and '9222' can be replaced by any other available port.
+xwalkctl -d 9222 #enabled remote debugging at port '9222'
 xwalkctl -d 0    #disable remote debugging.
 </pre>
 
