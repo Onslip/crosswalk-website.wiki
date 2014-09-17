@@ -18,8 +18,8 @@ In the examples below, the Crosswalk binary is denoted with `xwalk`. On Windows,
 |   Name     |    Description     |     Example
 -------------|--------------------|------------------
 ```--install``` | Install/update an application | ```xwalkctl --install xxx.wgt```
-```--uninstall``` | Uninstall the application by appid/pkgid | ```xwalkctl --uninstall appid```
-```--debugging_port``` | Enable remote debugging mode; port number 0 disables debugging | ```xwalkctl --debugging_port=9222``` <br>Access 'http://localhost:9222' in a Chrome browser to see all inspectable pages for applications which can be debugged.
+```--uninstall``` | Uninstall an application by appid/pkgid | ```xwalkctl --uninstall appid```
+```--debugging_port``` | Enable remote debugging mode (passing `--debugging_port=0` disables debugging) | ```xwalkctl --debugging_port=9222``` <br>Access 'http://localhost:9222' in a Chrome browser to see all inspectable pages for applications which can be debugged.
 ```--continue``` | Continue unfinished tasks | ```xwalkctl --continue``` <br>Any aborted install or update tasks will continue from where they left off.
 
 ## xwalk-launcher command line options
