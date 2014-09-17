@@ -8,9 +8,9 @@ In the examples below, the Crosswalk binary is denoted with `xwalk`. On Windows,
 |   Name     |    Description     |     Example
 -------------|--------------------|------------------
 ```--app-icon``` | Specify the icon file path for the app window; supports both ICO and PNG file formats. | ```xwalk --app-icon=XXX.png``` 
-```--data-path```  | Specify the folder name in system configuration folder for the web app launched by Crosswalk. On Linux, the configuration folder is $HOME/.config, while on Windows, it is ```$USER/AppData/Local``` | ```xwalk --data-path=myapp```<br>Data goes into a new directory named ```myapp``` under xwalk working directory.
+```--data-path```  | Specify the folder name to use for the web app's configuration. This folder will be added under the system configuration folder. On Linux, the system configuration folder is `$HOME/.config`; on Windows, it is `$USER/AppData/Local` | ```xwalk --data-path=myapp```<br>Data goes into a new directory named ```myapp``` under the system configuration folder.
 ```--fullscreen``` | Launch the application in a fullscreen window. | ```xwalk --fullscreen```<br>Launch Crosswalk in full screen mode.
-```--remote-debugging-port``` | Enable remote debugging on the given local host port. | ```xwalk --remote-debugging-port=9222```<br>Access 'http://localhost:9222' in a Chrome browser to see all inspectable pages running under Crosswalk.
+```--remote-debugging-port``` | Enable remote debugging on the given localhost port. | ```xwalk --remote-debugging-port=9222```<br>Access 'http://localhost:9222' in a Chrome browser to see all inspectable pages running under Crosswalk.
 ```--list-features-flags``` | List all the feature flags for Crosswalk. | ```xwalk --list-features-flags```<br>Display a list of all the feature flags for Crosswalk and the command line argument to switch them on or off.
 
 ## xwalkctl command line options
