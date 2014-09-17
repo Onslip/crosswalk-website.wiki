@@ -7,7 +7,7 @@ In the examples below, the Crosswalk binary is denoted with `xwalk`. On Windows,
 
 |   Name     |    Description     |     Example
 -------------|--------------------|------------------
-```--app-icon``` | Specify the icon file path for the app window; supports both ICO and PNG file format. | ```xwalk --app-icon=XXX.png``` 
+```--app-icon``` | Specify the icon file path for the app window; supports both ICO and PNG file formats. | ```xwalk --app-icon=XXX.png``` 
 ```--data-path```  | Specify the folder name in system configuration folder for the web app launched by Crosswalk. On Linux, the configuration folder is $HOME/.config, while on Windows, it is ```$USER/AppData/Local``` | ```xwalk --data-path=myapp```<br>Data goes into a new directory named ```myapp``` under xwalk working directory.
 ```--fullscreen``` | Launch the application in a fullscreen window. | ```xwalk --fullscreen```<br>Launch Crosswalk in full screen mode.
 ```--remote-debugging-port``` | Enable remote debugging on the given local host port. | ```xwalk --remote-debugging-port=9222```<br>Access 'http://localhost:9222' in a Chrome browser to see all inspectable pages running under Crosswalk.
