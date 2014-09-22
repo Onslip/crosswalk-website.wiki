@@ -46,4 +46,5 @@ Crosswalk QA team follows [text execution plan](Crosswalk-testing-home) to perfo
 ![Crosswalk_Beta_Android_IA_WebAPI](assets/android_ia_beta_webapi.png)
 
 ### Cordova Regression Test Result on Android ARM
-![Cordova_Beta_Android_ARM_Feature](assets/android_arm_beta_cordova_feature.png)
+![Cordova_Beta_Android_ARM_Feature](assets/android_arm_cordova_beta_feature.png)
+![Cordova_Beta_Android_ARM_WebAPI](assets/android_arm_cordova_beta_webapi.png)
