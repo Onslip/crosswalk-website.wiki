@@ -8,7 +8,7 @@ Crosswalk QA team follows [text execution plan](Crosswalk-testing-home) to perfo
 * Cordova Feature Test Result on Android ARM
 * Crosswalk Full Test Result on Tizen IVI
 * Crosswalk Nightly Test Result on Tizen IVI
-* Crosswalk BAT Test Result on Tizen Generic
+* Crosswalk BAT Test Result on Tizen Common
 
 ### Beta Indicators
 * Crosswalk Regression Test Result on Android IA
@@ -35,7 +35,7 @@ Crosswalk QA team follows [text execution plan](Crosswalk-testing-home) to perfo
 ### Crosswalk Nightly Test Result on Tizen IVI 
 ![Crosswalk_Canary_Tizen_IA_Nightly](assets/tizen_ia_nightly.png)
 
-### Crosswalk BAT Test Result on Tizen Generic
+### Crosswalk BAT Test Result on Tizen Common
 ![Crosswalk_Canary_Tizen_Generic_BAT](assets/tizen_generic_bat.png)
 
 ## Beta Indicators
