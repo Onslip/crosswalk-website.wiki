@@ -7,11 +7,11 @@ Crosswalk QA team follows [text execution plan](Crosswalk-testing-home) to perfo
 * Crosswalk Nightly Test Result on Android IA
 * Cordova Feature Test Result on Android ARM
 * Crosswalk Full Test Result on Tizen IVI
+* Crosswalk Nightly Test Result on Tizen IVI
 * Crosswalk BAT Test Result on Tizen Generic
 
 ### Beta Indicators
 * Crosswalk Regression Test Result on Android IA
-* Crosswalk Regression Test Result on Android ARM
 * Cordova Regression Test Result on Android ARM
 
 ## Canary Indicators
@@ -22,8 +22,7 @@ Crosswalk QA team follows [text execution plan](Crosswalk-testing-home) to perfo
 ![Crosswalk_Canary_Android_IA_WebAPI](assets/android_ia_webapi.png)
 
 ### Crosswalk Nightly Test Result on Android IA 
-![Crosswalk_Canary_Android_IA_Nightly_Feature](assets/android_ia_nightly_feature.png)
-![Crosswalk_Canary_Android_IA_Nightly_WebAPI](assets/android_ia_nightly_webapi.png)
+![Crosswalk_Canary_Android_IA_Nightly](assets/android_ia_nightly.png)
 
 ### Cordova Feature Test Result on Android ARM
 ![Cordova_Canary_Android_ARM_Feature](assets/android_arm_cordova_feature.png)
@@ -32,6 +31,9 @@ Crosswalk QA team follows [text execution plan](Crosswalk-testing-home) to perfo
 
 ![Crosswalk_Canary_Tizen_IVI_Feature](assets/tizen_ivi_feature.png)
 ![Crosswalk_Canary_Tizen_IVI_WebAPI](assets/tizen_ivi_webapi.png)
+
+### Crosswalk Nightly Test Result on Tizen IVI 
+![Crosswalk_Canary_Tizen_IA_Nightly](assets/tizen_ia_nightly.png)
 
 ### Crosswalk BAT Test Result on Tizen Generic
 ![Crosswalk_Canary_Tizen_Generic_BAT](assets/tizen_generic_bat.png)
@@ -42,11 +44,6 @@ Crosswalk QA team follows [text execution plan](Crosswalk-testing-home) to perfo
 
 ![Crosswalk_Beta_Android_IA_Feature](assets/android_ia_beta_feature.png)
 ![Crosswalk_Beta_Android_IA_WebAPI](assets/android_ia_beta_webapi.png)
-
-### Crosswalk Regression Test Result on Android ARM
-
-![Crosswalk_Beta_Android_ARM_Feature](assets/android_arm_beta_feature.png)
-![Crosswalk_Beta_Android_ARM_WebAPI](assets/android_arm_beta_webapi.png)
 
 ### Cordova Regression Test Result on Android ARM
 ![Cordova_Beta_Android_ARM_Feature](assets/android_arm_beta_cordova_feature.png)
