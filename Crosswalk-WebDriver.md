@@ -73,13 +73,11 @@ $ python
 
 <pre>
 su - app
-export XDG_RUNTIME_DIR="/run/user/5000"
-export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/5000/dbus/user_bus_socket
 systemctl --user status xwalk.service
 xwalkctl -i /'path'/wrt-rtbin-tizen-tests.xpk
 </pre>
 
-(2) Set remote debug port by insert "--remote-debugging-port='PORT'" into "/usr/lib/systemd/user/xwalk.service" on Tizen IVI.
+(2) Set remote debug port by insert "--remote-debugging-port='PORT'" into "/usr/lib/systemd/user/xwalk.service" on Tizen IVI and reboot the IVI device. Then use "systemctl --user status xwalk.service" check if the xwalk service started with remote debugging mode.
 
 (3) Connect Tizen IVI and PC with sdb.
 
@@ -108,15 +106,17 @@ $./xwalkdriver --sdb-port=26099
 </pre>
 
 (6) Execute following commands to test:
-
+Before start Python, make sure your PC environment has no porxy for localhost.
 <pre>
+$ unset http_proxy
+$ unset https_proxy
 $ python
 >>> from selenium import webdriver
 >>> 
 capabilities = {
   'xwalkOptions': {
-    'tizenDebuggerAddress': '10.238.158.97:9333',
-    'tizenAppId': 'ihogjblnkegkonaaaddobhoncmdpbomi',
+    'tizenDebuggerAddress': '10.238.158.97:9222',
+    'tizenAppId': 'xwalk.ihogjblnkegkonaaaddobhoncmdpbomi',
   }
 }
 >>> driver = webdriver.Remote('http://localhost:9515', capabilities)
