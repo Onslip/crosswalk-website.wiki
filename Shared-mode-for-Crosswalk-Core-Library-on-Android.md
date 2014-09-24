@@ -15,7 +15,7 @@ Reflection layer will be created between org.xwalk.core and org.xwalk.core.inter
 
 
 ## Basic class model:
-![Basic class model](../assets/reflection_layer_basic_classes.png)
+![Basic class model](assets/reflection_layer_basic_classes.png)
 
 * bridge and wrapper will talk with each other via reflection.
 * bridge inherits internal class, bridge's `foo()` calls wrapper's `foo()` and wrapper's `foo()` calls bridge's `fooSuper()`.
@@ -23,25 +23,25 @@ Reflection layer will be created between org.xwalk.core and org.xwalk.core.inter
 * For Enum type, will use `enumInternal = EnumInternal.valueOf(enum.toString())` to convert between EnumInternal and Enum
 * following charts shows how the function call works when `view.foo()` is invoked by other components either in internal package or wrapper package.
 
-![Basic class process](../assets/reflection_layer_basic_process.png)
+![Basic class process](assets/reflection_layer_basic_process.png)
 
 ## Multiple class model:
-![Multiple class model](../assets/reflection_layer_multiple_classes_classes.png)
+![Multiple class model](assets/reflection_layer_multiple_classes_classes.png)
 
 * When wrapper class uses another wrapper class, it pass its bridge object to its own bridge.
 * Bridge always take bridge class type as method parameters.
 
-![Multiple class process](../assets/reflection_layer_multiple_classes_process.png)
+![Multiple class process](assets/reflection_layer_multiple_classes_process.png)
 
 ## Internally Created Object
-![Internal created class model](../assets/reflection_layer_create_internally_classes.png)
+![Internal created class model](assets/reflection_layer_create_internally_classes.png)
 
 Some object are created inside internal package and needs to be exposed to wrapper to be used.
 * Bridge class uses the default constructor of internal class.
 * Bridge keeps an instance of internal object as well.
 * If the instance of internal object is not null, will use that instance for all method call.
 
-![Internal created class process](../assets/reflection_layer_create_internally_process.png)
+![Internal created class process](assets/reflection_layer_create_internally_process.png)
 
 
 
