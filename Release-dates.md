@@ -5,7 +5,7 @@ page, Crosswalk follows a six week release cadence. The dates below call out whe
 
 <div class='release'><table>
 <tr><td>Crosswalk Release</td><td>Chromium Version</td><td>Beta Branch Point</td><td>Stable Release</td></tr>
-<tr><td>[1](wiki/Crosswalk-1-release-notes)</td><td>29</td><td>Sep 20th, 2013</td><td>Nov 1st, 2013</td></tr>
+<tr><td>[1](http://link.com)</td><td>29</td><td>Sep 20th, 2013</td><td>Nov 1st, 2013</td></tr>
 <tr><td>2</td><td>31</td><td>Nov 1st, 2013</td><td>Dec 13th, 2013</td></tr>
 <tr><td>3</td><td>32</td><td>Dec 13th, 2013</td><td>Jan 24th, 2014</td></tr>
 <tr><td>4</td><td>32</td><td>Jan 24th, 2014</td><td>Mar 24th, 2014</td></tr>
