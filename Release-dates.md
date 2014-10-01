@@ -4,7 +4,7 @@ As described in the [Release Methodology](release-methodology)
 page, Crosswalk follows a six week release cadence. The dates below call out when the release enters into the stabilization track, and when it is scheduled to be released.
 
 | Crosswalk Release | Chromium Version | Beta Branch Point | Stable Release |
-| --- | --- | --- | --- |
+| --- | --- | --- | ---- |
 | 1 | 29 | Sep 20th, 2013 | Nov 1st, 2013 |
 | 2 | 31 | Nov 1st, 2013 | Dec 13th, 2013 |
 | 3 | 32 | Dec 13th, 2013 | Jan 24th, 2014 |
