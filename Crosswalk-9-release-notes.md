@@ -3,7 +3,7 @@
 ## New Features
 
 * Rebased to Chromium 38 (38.0.2125.66), bringing:
-   * <picture> Element
+   * `<picture>` Element
    * File constructor
    * JS iterators (ES6)
    * Map (ES6)
