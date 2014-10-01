@@ -14,7 +14,7 @@ out of the wiki and planted in the higher level documentation under either [Docu
 * [Crosswalk Extensions](wiki/Crosswalk-Extensions)
 * [Remote Debugging on Android] (wiki/Remote-Debugging-on-Android)
 * [Remote Debugging on Tizen](wiki/Remote-Debugging-on-Tizen)
-* [Release Dates](wiki/Release-dates)
+* [Releases](wiki/Release-dates)
 * [Crosswalk 1 release notes] (wiki/Crosswalk-1-release-notes)
 * [Crosswalk 2 release notes] (wiki/Crosswalk-2-release-notes)
 * [Crosswalk 3 release notes] (wiki/Crosswalk-3-release-notes)
