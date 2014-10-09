@@ -23,6 +23,7 @@ out of the wiki and planted in the higher level documentation under either [Docu
 * [Package management] (wiki/Crosswalk-package-management)
 * [Crosswalk Developer Tools Eclipse Plugin] (wiki/Crosswalk-Developer-Tools-Eclipse-plugin)
 * [In App Purchase API documentation] (wiki/in-app-purchase)
+* [The Usage of Package Tools] (wiki/the-usage-of-package-tools)
 
 If you have any question on how to use Crosswalk you can ask on IRC. On freenode.net, we hang out on the #crosswalk channel.
 
