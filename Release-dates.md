@@ -19,6 +19,6 @@ page, Crosswalk follows a six week release cadence. The dates below call out whe
 
 # Crosswalk Release Notes
 
-* [Releases](wiki/Crosswalk-9-release-notes)
-* [Releases](wiki/Crosswalk-8-release-notes)
-* [Releases](wiki/Crosswalk-7-release-notes)
+* [Crosswalk 9 release notes](wiki/Crosswalk-9-release-notes)
+* [Crosswalk 8 release notes](wiki/Crosswalk-8-release-notes)
+* [Crosswalk 7 release notes](wiki/Crosswalk-7-release-notes)
