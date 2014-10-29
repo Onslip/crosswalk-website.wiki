@@ -1,4 +1,4 @@
-# Crosswalk Release Dates
+# Crosswalk Release Dates and Release Notes
 
 As described in the [Release Methodology](release-methodology) 
 page, Crosswalk follows a six week release cadence. The dates below call out when the release enters into the stabilization track, and when it is scheduled to be released.
@@ -16,9 +16,3 @@ page, Crosswalk follows a six week release cadence. The dates below call out whe
 | [9] (wiki/Crosswalk-9-release-notes) | 38 | Sep 19th, 2014 | Nov 3rd, 2014 |
 | 10 | 39 | Oct 31st, 2014 | Dec 15th, 2014 |
 | 11 | 40 | Dec 12th, 2014 | Jan 26th, 2015 |
-
-# Crosswalk Release Notes
-
-* [Crosswalk 9 release notes](wiki/Crosswalk-9-release-notes)
-* [Crosswalk 8 release notes](wiki/Crosswalk-8-release-notes)
-* [Crosswalk 7 release notes](wiki/Crosswalk-7-release-notes)
