@@ -9,12 +9,12 @@ This session introduces a solution to extend WebDriver based test automation fro
 
 [Selenium2.0](https://code.google.com/p/selenium/) is the most popular instance of W3C WebDriver specification, it supports almost all popular browsers and easy to combine with popular program language. 
 
-![webdriver-arch](wiki/assets/wd-test-automation/WD-arch-001.PNG)
+![webdriver-arch](assets/wd-test-automation/WD-arch-001.PNG)
 
 ##Web Tests
 Generally, web tests mainly written by JS/CSS/HTML and related media resources. In web community, a large number of web tests are waiting for a effective and convenient way run them on target browsers or web runtime. Normally, web industry divide those existing web tests into the following categories:
 
-![WD-web-tests](wiki/assets/wd-test-automation/WD-web-tests-001.png)
+![WD-web-tests](assets/wd-test-automation/WD-web-tests-001.png)
 
 * "js" tests: those tests are all using w3c javascript test harness to implement the test assertion, show test result and error message after execution automatically, they are all traditional "auto" test cases.
 * "ref" tests: the test case not only has a test file, but also has a refer file, the test result should be pass if the rendering of the test file equals reference test rendering. Most of them are traditional "manual" test cases.
@@ -25,7 +25,7 @@ Normally, web tests have two deployment ways:
 * Online Service: The tests host on a HTTP server in network, the test device access the service and select the web tests to run. This way is mainly used by browsers testing, [Web Testing Service](https://github.com/crosswalk-project/web-testing-service) project covers all details 
 * Packaged Web Tests Application: Mainly used by web runtime test scope, the web Tests be packaged into special application packages, and be installed on the test target device for testing. 
 
-![WD-packaged-app](wiki/assets/wd-test-automation/WD-packaged-app-001.PNG)
+![WD-packaged-app](assets/wd-test-automation/WD-packaged-app-001.PNG)
 
 #Challenges
 * Hard to apply image recognition or platform native UI automation solution to web space
@@ -41,7 +41,7 @@ On the one hand, the solution should focus on "General Web GUI Tests" tests whic
 
 This figure shows the typical implementation of WebDriver based web test automation. 
 
-![WD-test-auto-arch](wiki/assets/wd-test-automation/WD-test-auto-arch-001.PNG)
+![WD-test-auto-arch](assets/wd-test-automation/WD-test-auto-arch-001.PNG)
 
 This framework also involves [testkit-lite](https://github.com/testkit/testkit-lite) as the tests runner, the tests be organized by XML file. This introduction of the solution mainly focus on the second deployment way as not all of web tests can be run on the service mode although WebDriver can be easily applied on first way too. 
 
@@ -51,13 +51,13 @@ The "General Web GUI Tests" involves [testkit-lite](https://github.com/testkit/t
 ##"js" Tests
 This figure shows the processes of handling the "js" tests by WebDriver: 
 
-![WD-js](wiki/assets/wd-test-automation/WD-js-001.png).
+![WD-js](assets/wd-test-automation/WD-js-001.png).
 
 ##"ref" Tests
 This figure shows the processes of handling the "js" tests by WebDriver: 
 
-![WD-ref](wiki/assets/wd-test-automation/WD-ref-001.png).
+![WD-ref](assets/wd-test-automation/WD-ref-001.png).
 
 #Tests Development
-As stated previously, WebDriver web test engine supports all three types of web tests. This section will introduce the details about how to automate web tests by WebDriver web test automation. The section will not cover the general tests development and packing as the Crosswalk web tests project, [testkit-lite](https://github.com/testkit/testkit-lite) project and [WebDriver Based Behavior Driven Test](wiki/WebDriver-Based-Behavior-Driven-Test) have the detailed steps to show how to develop web tests for Crosswalk test framework. 
+As stated previously, WebDriver web test engine supports all three types of web tests. This section will introduce the details about how to automate web tests by WebDriver web test automation. The section will not cover the general tests development and packing as the Crosswalk web tests project, [testkit-lite](https://github.com/testkit/testkit-lite) project and [WebDriver Based Behavior Driven Test](WebDriver-Based-Behavior-Driven-Test) have the detailed steps to show how to develop web tests for Crosswalk test framework. 
 
