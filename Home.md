@@ -49,7 +49,7 @@ If you have any question on how to use Crosswalk you can ask on IRC. On freenode
 * [[Crosswalk test suite]]
 * [[Crosswalk test result indicators]]
 * [[Crosswalk WebDriver]]
-* [[Crosswalk WebDriver based Web test automation]] (wiki/WebDriver-Based-Web-Test-Automation)
+* [Crosswalk WebDriver based Web test automation] (wiki/WebDriver-Based-Web-Test-Automation)
 
 ## Crosswalk's infrastructure
 * [Testing Framework](wiki/Crosswalk-testing-framework) 
