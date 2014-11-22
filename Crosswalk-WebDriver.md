@@ -69,44 +69,53 @@ $ python
 </pre>
 
 ## For Tizen xwalk:
-(1) Install and launch the xwalk as server mode on Tizen IVI:
+(1) Check status of sdbd_tcp.service on Tizen IVI, start it if necessary:
 
 <pre>
-su - app
-systemctl --user status xwalk.service
-xwalkctl -i /'path'/wrt-rtbin-tizen-tests.xpk
+sh-4.3$ su
+sh-4.3# systemctl status sdbd_tcp
+sh-4.3# systemctl start sdbd_tcp
 </pre>
 
-(2) Set remote debug port by insert "--remote-debugging-port='PORT'" into "/usr/lib/systemd/user/xwalk.service" on Tizen IVI and reboot the IVI device. Then use "systemctl --user status xwalk.service" check if the xwalk service started with remote debugging mode.
-
-(3) Connect Tizen IVI and PC with sdb.
-
-a). Run the follow command on Tizen IVI:
- 
-<pre>
-#systemd start sdbd_tcp
-</pre>
-
-b). Run the follow command on PC: 
-<pre>
-$sdb connect tizen_ivi_ip
-$sdb root on
-</pre>
-
-(4) If Selenium package not installed on PC. Install Selenium package by executing command
+(2) Connect Tizen IVI and PC with sdb:
 
 <pre>
-    pip install selenium
+han@hanlab:~$ sdb connect <tizen ivi ip>
+han@hanlab:~$ sdb root on
+han@hanlab:~$ sdb push webapi.xpk /home/app/
 </pre>
 
-(5) Run xwalkdriver binary on PC.
+(3) Install and Launcher the xwalk as server mode on Tizen IVI:
+
+<pre>
+sh-4.3# su - app
+app@ivi_box:~$ systemctl --user status xwalk
+app@ivi_box:~$ pkgcmd -i -t xpk -q -p /home/app/webapi.xpk
+</pre>
+
+(4) Set remote debug port by insert "--remote-debugging-port=9333" into "/usr/lib/systemd/user/xwalk.service" On Tizen IVI.
+
+(5) Restart the xwalk.service on Tizen IVI:
+
+<pre>
+app@ivi_box:~$ systemctl --user daemon-reload
+app@ivi_box:~$ systemctl --user restart xwalk   
+</pre>
+
+(6) If Selenium package is not installed on PC. Install it by executing command:
+
+<pre>
+han@hanlab:~$ sudo apt-get install python-pip && pip install selenium
+</pre>
+
+(7) Run xwalkdriver binary on PC.
 
 <pre>
 $./xwalkdriver --sdb-port=26099
 </pre>
 
-(6) Execute following commands to test:
-Before start Python, make sure your PC environment has no porxy for localhost.
+(8) Execute following commands to test, before start Python, make sure your PC environment has no proxy for localhost.
+
 <pre>
 $ unset http_proxy
 $ unset https_proxy
@@ -115,7 +124,7 @@ $ python
 >>> 
 capabilities = {
   'xwalkOptions': {
-    'tizenDebuggerAddress': '10.238.158.97:9222',
+    'tizenDebuggerAddress': '10.238.158.97:9333',
     'tizenAppId': 'xwalk.ihogjblnkegkonaaaddobhoncmdpbomi',
   }
 }
