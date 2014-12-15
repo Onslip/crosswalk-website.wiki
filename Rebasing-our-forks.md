@@ -12,7 +12,7 @@ First of all, you *must* be familiar with Chromium's release process (which is w
 * [Blink's](https://src.chromium.org/viewvc/blink/) development happens in trunk (`/trunk`) and a branch is created with the same number as the Chromium one when the latter is branched (`/branches/chromium/<NUMBER>`), except that Chromium branches such as *1234_55* do not have a corresponding branch in Blink; all commits to *1234*, *1234_56*, *1234_678* etc in Chromium go to the same branch *1234* in Blink.
   * Blink is also [mirrored in git](https://chromium.googlesource.com/chromium/blink/). git's `master` branch corresponds to `trunk`, branches are in `refs/branch-heads/chromium/<NUMBER>`.
 * Finally, V8's development happens in trunk with release branches accompanying each Chromium release. For example, Chromium 34 uses V8 from the *3.24* branch.
-  * As usual, V8 has a [git mirror](https://chromium.googlesource.com/external/v8/). `master` corresponds to `trunk` and branches are in `refs/branch-heads/<NUMBER>`.
+  * As usual, V8 has a [git mirror](https://chromium.googlesource.com/v8/). `master` corresponds to `trunk` and branches are in `refs/branch-heads/<NUMBER>`.
 
 You also need to be familiar with [OmahaProxy](https://omahaproxy.appspot.com/). Understand which row you are supposed to choose and what the columns mean. If you are rebasing Crosswalk's dependencies for a new cycle (ie. you are working on what Crosswalk's `master` branch is going to be based on), you should check the **linux-beta** row in OmahaProxy. Likewise, if you are simply maintaining Crosswalk's stable branch and are thus updating from one Chromium release to another in the _same_ milestone, use the **linux-stable** row.
 
@@ -143,7 +143,7 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
 1. Fetch the new V8 branch and create a new `upstream` branch.
 
     ```sh
-    git fetch https://chromium.googlesource.com/external/v8.git +refs/branch-heads/3.24:my-upstream-copy
+    git fetch https://chromium.googlesource.com/v8.git +refs/branch-heads/3.24:my-upstream-copy
     ```
 
     Verify the new branch `my-upstream-copy` has been created by running `git branch`.
