@@ -25,7 +25,7 @@ page, Crosswalk follows a six week release cadence. The dates below call out whe
 | [7] (Crosswalk-7-release-notes) | 36 | Jun 13th, 2014 | July 28th, 2014 |
 | [8] (Crosswalk-8-release-notes) | 37 | Jul 25th, 2014 | Sep 22nd, 2014 |
 | [9] (Crosswalk-9-release-notes) | 38 | Sep 19th, 2014 | Nov 3rd, 2014 |
-| 10 | 39 | Oct 31st, 2014 | Dec 15th, 2014 |
+| [10] (https://crosswalk-project.org/blog/crosswalk-10-beta.html) | 39 | Oct 31st, 2014 | Dec 15th, 2014 |
 | 11 | 40 | Dec 12th, 2014 | Jan 26th, 2015 |
 
 ### 2013
