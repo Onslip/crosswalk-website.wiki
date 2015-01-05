@@ -1,9 +1,9 @@
 ## Crosswalk Developer Wiki
 Welcome to the Crosswalk developer's wiki.
 
-Here you will find developer notes and information related to the Crosswalk project. The information on this portion 
-of the website is subject to change. Information that many people reference on a frequent basis is periodically pruned 
-out of the wiki and planted in the higher level documentation under either [Documentation](#documentation) or 
+Here you will find developer notes and information related to the Crosswalk project. The information on this portion
+of the website is subject to change. Information that many people reference on a frequent basis is periodically pruned
+out of the wiki and planted in the higher level documentation under either [Documentation](#documentation) or
 [Contribute](#contribute).
 
 ## For Application Developers
@@ -17,7 +17,7 @@ out of the wiki and planted in the higher level documentation under either [Docu
 * [Releases](wiki/Release-dates)
 * [Presentation API Documentation] (wiki/presentation-api-manual)
 * [Web API support on different Android versions](wiki/webapi-support-on-different-versions)
-* [Crosswalk-based Cordova Android](wiki/crosswalk-cordova-android) 
+* [Crosswalk-based Cordova Android](wiki/crosswalk-cordova-android)
 * [User agent in Crosswalk](wiki/crosswalk-user-agent)
 * [Development Guides](wiki/Development-Guides)
 * [Package management] (wiki/Crosswalk-package-management)
@@ -52,7 +52,7 @@ If you have any question on how to use Crosswalk you can ask on IRC. On freenode
 * [Crosswalk WebDriver based Web test automation] (wiki/WebDriver-Based-Web-Test-Automation)
 
 ## Crosswalk's infrastructure
-* [Testing Framework](wiki/Crosswalk-testing-framework) 
+* [Testing Framework](wiki/Crosswalk-testing-framework)
 * [Website](https://github.com/crosswalk-project/crosswalk-website/blob/master/README.md)
 * [Editing the Wiki](wiki/Editing-the-Wiki)
 
