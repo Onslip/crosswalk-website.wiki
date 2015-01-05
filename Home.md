@@ -40,6 +40,9 @@ If you have any question on how to use Crosswalk you can ask on IRC. On freenode
 * [[Crosswalk on Android]]
 * [[Development on Tizen]]
 * [Remote debugging xwalk on Tizen 2.1] (wiki/Remote-debugging-xwalk-on-Tizen-2.1)
+
+## For the release team
+* [[Crosswalk branching instructions]]
 * [[Rebasing our forks]]
 
 ## For QA
