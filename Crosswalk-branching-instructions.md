@@ -84,4 +84,4 @@ For example, if version 11.40.277.0 is to be promoted, your checkout must be at 
    git push origin master
    ```
 
-1. Update the version information on the website, create release announcement.
+1. Update the version information on the website.
