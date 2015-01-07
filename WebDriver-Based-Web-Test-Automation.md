@@ -46,7 +46,7 @@ This figure shows the typical implementation of WebDriver based web test automat
 This framework also involves [testkit-lite](https://github.com/testkit/testkit-lite) as the tests runner, the tests be organized by XML file. This introduction of the solution mainly focus on the second deployment way as not all of web tests can be run on the service mode although WebDriver can be easily applied on first way too. 
 
 ##General Web GUI Tests
-The "General Web GUI Tests" involves [testkit-lite](https://github.com/testkit/testkit-lite) "script" test set type for test execution. Particularly, for those tests, the test framework involves BDD principles to organize and execute the tests effectively and conveniently. The overall BDD principles for WebDriver web tests automation host on [WebDriver Based Behavior Driven Test](/WebDriver-Based-Behavior-Driven-Test).
+The "General Web GUI Tests" involves [testkit-lite](https://github.com/testkit/testkit-lite) "script" test set type for test execution. Particularly, for those tests, the test framework involves BDD principles to organize and execute the tests effectively and conveniently. The overall BDD principles for WebDriver web tests automation host on [WebDriver Based Behavior Driven Test](WebDriver-Based-Behavior-Driven-Test).
 
 ##"js" Tests
 This figure shows the processes of handling the "js" tests by WebDriver: 
