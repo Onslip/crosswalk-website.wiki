@@ -32,15 +32,14 @@ $ python
 ## For Android xwalk:
 
 (1) Build XwalkDriver by building the 'xwalkdriver' target and get an executable
-binary in the build folder named 'xwalkdriver'.
+binary in the build folder named 'xwalkdriver'.(Details referred to ../README.md).
 
 (2) Get Crosswalk for Android from Download page.
 
 (3) Pakage your app by execute command
 
 <pre>
-    python make_apk.py --manifest=YOUR_APP_PATH/manifest.json --enable-remote-debugging
-
+python make_apk.py --package=`package_name` --manifest=`manifest_file` --arch=`device_architecture` --enable-remote-debugging
 </pre>
 
 (4) Install your apk to device.
@@ -48,10 +47,14 @@ binary in the build folder named 'xwalkdriver'.
 (5) Install Selenium package by executing command
 
 <pre>
-    pip install selenium
+pip install selenium
 </pre>
 
 (6) Run xwalkdriver binary.
+
+<pre>
+$./xwalkdriver
+</pre>
 
 (7) Execute following commands to test:
 
@@ -62,10 +65,13 @@ $ python
   'xwalkOptions': {
     'androidPackage': 'YOUR_PACKAGE_NAME',
     'androidActivity': '.YOUR_ACTIVITY_NAME',
+    'adb-port': 5037(default option if not selected),
   }
 }
 >>> driver = webdriver.Remote('http://localhost:9515', capabilities)
->>> driver.execute_script("alert('aaaa')")
+>>> driver.save_screenshot("screenshot.png")
+>>> driver.title
+>>> driver.quit()
 </pre>
 
 ## For Tizen xwalk:
@@ -111,7 +117,7 @@ han@hanlab:~$ sudo apt-get install python-pip && pip install selenium
 (7) Run xwalkdriver binary on PC.
 
 <pre>
-$./xwalkdriver --sdb-port=26099
+$./xwalkdriver
 </pre>
 
 (8) Execute following commands to test, before start Python, make sure your PC environment has no proxy for localhost.
@@ -126,6 +132,7 @@ capabilities = {
   'xwalkOptions': {
     'tizenDebuggerAddress': '10.238.158.97:9333',
     'tizenAppId': 'xwalk.ihogjblnkegkonaaaddobhoncmdpbomi',
+    'sdb-port': 26099(default option if not selected),
   }
 }
 >>> driver = webdriver.Remote('http://localhost:9515', capabilities)
