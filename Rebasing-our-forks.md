@@ -121,24 +121,14 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
 
 1. Back up the existing `master` branch.
 
-    Assuming we are currently tracking Chromium release 28.0.1500.36:
+    Assuming we are currently tracking Chromium release 40.0.2214.28:
     ```sh
-    git branch crosswalk-1/28.0.1500.36 master
+    git branch crosswalk-11/40.0.2214.28 master
     ```
 
 1. Determine the new Chromium branch and revision that are going to be used.
 
-    Assuming we are tracking **linux-beta** and it is now at release **34.0.1847.116**: the _v8 version_ column in OmahaProxy says the branch number is **34.0.1847.116**, so the V8 branch we are interested in is called **3.24**.
-
-    As mentioned above, the `DEPS` and `DEPS.git` files are not updated in the Subversion branches. You need to check the correct Subversion revision for V8 in the *_release_* `DEPS` file (ie. [/releases/34.0.1847.116/DEPS](http://src.chromium.org/viewvc/chrome/releases/34.0.1847.116/DEPS?pathrev=260990)). In this file, we can see the following snippet:
-    ```python
-    # ...
-    'src/v8':
-      Var("v8") + '/branches/3.24@20378',
-    # ...
-    ```
-
-    This means V8 needs to be at SVN revision **20378**.
+    Assuming we are tracking **linux-beta** and it is now at release **40.0.2214.69**: the _v8 version_ column in OmahaProxy says the version number is **3.30.33.13**, so the V8 tag we are interested in is called **3.30.33.13**.
 
 1. Fetch the new V8 branch and create a new `upstream` branch.
 
@@ -148,7 +138,14 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
 
     Verify the new branch `my-upstream-copy` has been created by running `git branch`.
 
-    As the same branch can be used for more than one release, the commit at the tip of the branch might not be the one corresponding to the release we want. Use `git log` or `git svn find-rev` to determine the SHA1 hash corresponding to the Subversion revision determined in the previous section (20378), and then reset to it:
+    You need to check the correct SHA1 hash for V8 in the *_release_* `DEPS` file (ie. [chromium/src/+/40.0.2214.69/DEPS](https://chromium.googlesource.com/chromium/src/+/40.0.2214.69/DEPS)). In this file, we can see the following snippet:
+    ```python
+    # ...
+    'src/v8':
+      (Var("git.chromium.org")) + '/v8/v8.git@aee41f5d4de09a9ffc245eaea459a75331b6f94d',
+    # ...
+    ```
+    As the same branch can be used for more than one release, the commit at the tip of the branch might not be the one corresponding to the release we want. Use `git log` or `git svn find-rev` to determine the SHA1 hash determined above, and then reset to it:
     ```sh
     git checkout my-upstream-copy
     git reset --hard <SHA1>
