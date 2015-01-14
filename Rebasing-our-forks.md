@@ -143,7 +143,7 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
 1. Fetch the new V8 branch and create a new `upstream` branch.
 
     ```sh
-    git fetch https://chromium.googlesource.com/v8.git +refs/branch-heads/3.24:my-upstream-copy
+    git fetch https://chromium.googlesource.com/v8/v8.git +refs/tags/3.30.33.13:my-upstream-copy
     ```
 
     Verify the new branch `my-upstream-copy` has been created by running `git branch`.
