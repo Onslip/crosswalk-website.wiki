@@ -20,14 +20,14 @@ to "/usr/lib/systemd/user/xwalk.service" and restart the xwalk service.
 command:
 
 <pre>
-xwalk-launcher -d APP_ID
+app_launcher -s APP_ID -d
 </pre>
 
-Only this application can be debuggable, other applications are still kept un-debuggable.
+Only this application can be debugged, other applications are kept unaffected.
 
-And now you can navigate to http://<remote_device_ip>:port from your host Chrome and attach to any of the discovered Tizen applications for debugging. 
+And now you can navigate to http://remote_device_ip:port from your host Chrome and attach to any of the discovered Tizen applications for debugging. 
 
-You can also use "adb forward <local_port> <remote_port>" to forward socket connections 
+You can also use "sdb forward <local_port> <remote_port>" to forward socket connections 
 
 For example:
 
