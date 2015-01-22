@@ -55,7 +55,7 @@ Let's start with the dependency deepest down the stack we have: Blink. Most of t
 
     Let us assume we are working on Crosswalk's development branch (`master`). We look at the proper row (linux-beta) in OmahaProxy, and determine its version number is **30.0.1599.66**. Moving right, we see that the _true branch_ column shows the branch number is **1599_59**. This means the Subversion branch in Blink's repository is `branches/chromium/1599` (not 1599_59, as explained above), which can also be accessed with [ViewVC](http://src.chromium.org/viewvc/blink/branches/chromium/1599/).
 
-    As mentioned above, the `DEPS` and `DEPS.git` files are not updated in the Subversion branches. You need to check the correct Subversion revision for Blink and Chromium in the *_release_* `DEPS` file (ie. [/releases/31.0.1650.12/DEPS](http://src.chromium.org/viewvc/chrome/releases/31.0.1650.12/DEPS?pathrev=226911)). In this file, we can see the following snippet:
+    As mentioned above, the `DEPS` and `DEPS.git` files are not updated in the Subversion branches. You need to check the correct Subversion revision for Blink and Chromium in the *_release_* `DEPS` file (ie. [/releases/31.0.1650.12/DEPS](https://chromium.googlesource.com/chromium/src/+/31.0.1650.12/DEPS)). In this file, we can see the following snippet:
     ```python
     # ...
     'src/third_party/WebKit':
