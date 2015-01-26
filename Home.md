@@ -1,5 +1,5 @@
-## Crosswalk Developer Wiki
-Welcome to the Crosswalk developer's wiki.
+## Crosswalk Project Developer Wiki
+Welcome to the Crosswalk Project developer's wiki.
 
 Here you will find developer notes and information related to the Crosswalk project. The information on this portion
 of the website is subject to change. Information that many people reference on a frequent basis is periodically pruned
