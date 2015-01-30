@@ -1,6 +1,6 @@
 ## Why Crosswalk Project Lite might matter to you
 
-For smaller applications, an increased size of approximately 20MB might scare off some users. As these users often don't depend on advanced features such as WebRTC, Crosswalk Project Lite attempts to make some hard cuts, bringing you a smaller redistributable runtime, while still having most common features available.
+For smaller applications, an increased size of approximately 20MB might be too much for some users. As these users often don't depend on advanced features such as WebRTC, Crosswalk Project Lite attempts to make some hard cuts, bringing you a smaller redistributable runtime, while still having most common features available.
 
 In the end, what Crosswalk version you choose depends on your needs, and we are happy to listen to input on your exact requirements.
 
