@@ -30,7 +30,7 @@ Crosswalk Lite is a developed separately from Crosswalk, though we will consider
 
 <li>
  <p>There is a UI change when first-time run app like this:</p>
- <p><img src='/assets/crosswalk-lite-uncompress-dialog.png'></p>
+ <p><img src='https://crosswalk-project.org/assets/crosswalk-lite-uncompress-dialog.png'></p>
 </li>
 </ol>
 
