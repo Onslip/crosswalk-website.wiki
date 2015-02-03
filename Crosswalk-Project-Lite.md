@@ -32,7 +32,7 @@ Crosswalk Project Lite is developed in a separte branch, though we will consider
 </li>
 
 <li>
- <p>There is a UI change when first-time run app like this:</p>
+ <p>The first time the application runs, the following UI dialog is displayed:</p>
  <p><img src='https://crosswalk-project.org/assets/crosswalk-lite-uncompress-dialog.png'></p>
 </li>
 </ol>
