@@ -239,7 +239,7 @@ The first and simplest test is just verifying if any change actually needs to be
 
 1. Install Wayland and Weston on your system.
 
-1. Add `use_aura=1 chromeos=0 use_ozone=1` to your `GYP_DEFINES`.
+1. Update your `GYP_DEFINES` as per setup instructions on [Ozone-Wayland](https://github.com/01org/ozone-wayland) page.
 
 1. Make sure `gyp_chromium` is run so that the Content Shell target is generated. Otherwise, `gclient sync` will run `xwalk_gyp` last and we are not interested in Crosswalk yet:
 
