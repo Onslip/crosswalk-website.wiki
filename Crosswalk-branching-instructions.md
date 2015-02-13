@@ -56,7 +56,10 @@ For example, if version 11.40.277.0 is to be promoted, your checkout must be at 
    git branch crosswalk-11
    git push origin crosswalk-11
    ```
-   * Then, update the value of `CROSSWALK_BRANCH_BETA` in the `bin/build-release.sh` script in the **master** branch.
+
+1. Update the value of `CROSSWALK_BRANCH_BETA` in the `bin/build-release.sh` script in the **master** branch.
+   * Clone the crosswalk-canary-management repository (talk to the release team to find out how).
+   * Update the value in the script.
    ```sh
    cd /path/to/crosswalk-canary-management
    git checkout master
