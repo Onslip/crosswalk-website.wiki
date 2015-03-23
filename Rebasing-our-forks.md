@@ -56,10 +56,12 @@ Let's start with the dependency deepest down the stack we have: Blink. Most of t
     Let us assume we are working on Crosswalk's development branch (`master`). We look at the proper row (linux-beta) in OmahaProxy, and determine its version number is **30.0.1599.66**. From this we can figure out the branch version used **1599**.
 
 You need to check out the correct revision for Blink and Chromium in the *_release_* `DEPS` file (ie. [/releases/31.0.1650.12/DEPS](https://chromium.googlesource.com/chromium/src/+/31.0.1650.12/DEPS)). In this file, we can see the following snippet:
+
+
     ```python
     # ...
     'src/third_party/WebKit':
-     ... '/chromium/blink.git@59c766688e9de7eecb38047114f22801088d7d24',
+     (Var("git.chromium.org")) + '/chromium/blink.git@59c766688e9de7eecb38047114f22801088d7d24',
     # ...
     ```
 
