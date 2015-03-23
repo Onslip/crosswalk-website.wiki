@@ -65,7 +65,8 @@ You need to check out the correct revision for Blink and Chromium in the *_relea
     # ...
     ```
 
-    This means Blink needs to be at revision **59c766688e9de7eecb38047114f22801088d7d24**.
+
+This means Blink needs to be at revision **59c766688e9de7eecb38047114f22801088d7d24**.
 
 1. Fetch the new Blink branch and create a new `upstream` branch.
 
