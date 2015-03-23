@@ -59,7 +59,7 @@ You need to check out the correct revision for Blink and Chromium in the *_relea
     ```python
     # ...
     'src/third_party/WebKit':
-       (Var('git.chromium.org')) + '/chromium/blink.git@59c766688e9de7eecb38047114f22801088d7d24',
+     ... '/chromium/blink.git@59c766688e9de7eecb38047114f22801088d7d24',
     # ...
     ```
 
