@@ -53,17 +53,17 @@ Let's start with the dependency deepest down the stack we have: Blink. Most of t
 
 1. Determine the new Blink branch and revision that are going to be used.
 
-    Let us assume we are working on Crosswalk's development branch (`master`). We look at the proper row (linux-beta) in OmahaProxy, and determine its version number is **30.0.1599.66**. Moving right, we see that the _true branch_ column shows the branch number is **1599_59**. This means the Subversion branch in Blink's repository is `branches/chromium/1599` (not 1599_59, as explained above), which can also be accessed with [ViewVC](http://src.chromium.org/viewvc/blink/branches/chromium/1599/).
+    Let us assume we are working on Crosswalk's development branch (`master`). We look at the proper row (linux-beta) in OmahaProxy, and determine its version number is **30.0.1599.66**. From this we can figure out the branch version used **1599**.
 
-    As mentioned above, the `DEPS` and `DEPS.git` files are not updated in the Subversion branches. You need to check the correct Subversion revision for Blink and Chromium in the *_release_* `DEPS` file (ie. [/releases/31.0.1650.12/DEPS](https://chromium.googlesource.com/chromium/src/+/31.0.1650.12/DEPS)). In this file, we can see the following snippet:
+You need to check out the correct revision for Blink and Chromium in the *_release_* `DEPS` file (ie. [/releases/31.0.1650.12/DEPS](https://chromium.googlesource.com/chromium/src/+/31.0.1650.12/DEPS)). In this file, we can see the following snippet:
     ```python
     # ...
     'src/third_party/WebKit':
-      Var("webkit_trunk")[:-6] + '/branches/chromium/1650@158834',
+       (Var("git.chromium.org")) + '/chromium/blink.git@59c766688e9de7eecb38047114f22801088d7d24',
     # ...
     ```
 
-    This means Blink needs to be at SVN revision **158834**.
+    This means Blink needs to be at revision **59c766688e9de7eecb38047114f22801088d7d24**.
 
 1. Fetch the new Blink branch and create a new `upstream` branch.
 
@@ -73,7 +73,7 @@ Let's start with the dependency deepest down the stack we have: Blink. Most of t
     ```
     A new local branch called `my-upstream-copy` should now exist and be visible if you call `git branch`.
 
-    As the same branch can be used for more than one release, the commit at the tip of the branch might not be the one corresponding to the release we want. Use `git log` or `git svn find-rev` to determine the SHA1 hash corresponding to the Subversion revision determined in the previous section (158213), and then reset to it:
+    As the same branch can be used for more than one release, the commit at the tip of the branch might not be the one corresponding to the release we want. If it's different then reset to it:
     ```sh
     git checkout my-upstream-copy
     git reset --hard <SHA1>
