@@ -280,7 +280,8 @@ Now that the forks themselves have been updated, we need to work on the Crosswal
 
     These version numbers need to be updated in the following files:
     * `VERSION`
-    * `packaging/crosswalk.spec`
+    * `packaging/crosswalk-bin.spec`
+    * `packaging/crosswalk-libs.spec`
 
 1. Update `DEPS.xwalk`.
 
