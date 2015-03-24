@@ -6,19 +6,17 @@ This article shows how perform these rebases and what pitfalls to look out for, 
 Some skills are essential in order to rebase the code without losing half of your hair or running away in despair.
 
 First of all, you *must* be familiar with Chromium's release process (which is what we have based our own relase methodology on). Particularly important things to know include:
-* Chromium's [SVN repository](https://src.chromium.org/viewvc/chrome/) organization: development happens in trunk (`/trunk/src`), trunk gets branched and branches have numbers (`/branches/<NUMBER>/src`), certain branches are chosen for releases (`/releases/<RELEASE NUMBER>`).
-  * Chromium's [git repository](https://chromium.googlesource.com/chromium/src/) organization: as of July 2014, development happens in the SVN repositories and are mirrored in git. git's `master` branch corresponds to `trunk`, while branches are mirrored in `refs/branch-heads/<NUMBER>` and releases are tags in `refs/tags/<RELEASE NUMBER>`. Branches and tags are not fetched by default, contrary to the defaults used by most git projects in the world.
-  * `DEPS` and `.DEPS.git` are *not* updated in a branch after it is created from trunk. They *are* updated for releases, though (the SVN repository only contains updates to `DEPS`, whereas the git tag corresponding to a release points to a commit that updates both `DEPS` and `.DEPS.git`).
-* [Blink's](https://src.chromium.org/viewvc/blink/) development happens in trunk (`/trunk`) and a branch is created with the same number as the Chromium one when the latter is branched (`/branches/chromium/<NUMBER>`), except that Chromium branches such as *1234_55* do not have a corresponding branch in Blink; all commits to *1234*, *1234_56*, *1234_678* etc in Chromium go to the same branch *1234* in Blink.
+* Chromium's [git repository](https://chromium.googlesource.com/chromium/src/) organization:
+  * The `master` branch is where all development happens.
+  * Development is stabilized in branches: no new features are introduced, and this is where final releases are created from. In git, the branches are in `refs/branch-heads/<NUMBER>`.
+  * Releases (canaries, betas, stables etc) are tags in `refs/tags/<RELEASE NUMBER>`.
+  * Branches and tags are not fetched by default, contrary to the defaults used by most git projects in the world.
+  * `DEPS` and `.DEPS.git` are *not* updated in a branch after it is created from `master`. They *are* updated for releases, though (a tagged release simply points to a commit on top of a branch that updates those two files).
+* [Blink's](https://src.chromium.org/viewvc/blink/) development still happens in SVN. trunk (`/trunk`) corresponds to git's `master`, and a branch is created with the same number as the Chromium one when the latter is branched (`/branches/chromium/<NUMBER>`), except that Chromium branches such as *1234_55* do not have a corresponding branch in Blink; all commits to *1234*, *1234_56*, *1234_678* etc in Chromium go to the same branch *1234* in Blink.
   * Blink is also [mirrored in git](https://chromium.googlesource.com/chromium/blink/). git's `master` branch corresponds to `trunk`, branches are in `refs/branch-heads/chromium/<NUMBER>`.
-* Finally, V8's development happens in trunk with release branches accompanying each Chromium release. For example, Chromium 34 uses V8 from the *3.24* branch.
-  * As usual, V8 has a [git mirror](https://chromium.googlesource.com/v8/v8). `master` corresponds to `trunk` and branches are in `refs/branch-heads/<NUMBER>`.
+* Finally, V8's development happens in [git](https://chromium.googlesource.com/v8/v8), with release branches accompanying each Chromium release. For example, Chromium 34 uses V8 from the *3.24* branch. In git, these branches are stored in `refs/branch-heads/<NUMBER>`.
 
 You also need to be familiar with [OmahaProxy](https://omahaproxy.appspot.com/). Understand which row you are supposed to choose and what the columns mean. If you are rebasing Crosswalk's dependencies for a new cycle (ie. you are working on what Crosswalk's `master` branch is going to be based on), you should check the **linux-beta** row in OmahaProxy. Likewise, if you are simply maintaining Crosswalk's stable branch and are thus updating from one Chromium release to another in the _same_ milestone, use the **linux-stable** row.
-
-As for columns, we are particularly interested in _true branch_ and _branch revision_.
-* _true branch_ is the branch number from which a certain release (row in the table) was cut.
-* _branch revision_ is the actual SVN commit number in the _true branch_ corresponding to a certain release (more than one release can come from the same branch, they just use different _branch revisions_).
 
 Finally, spend some time getting to know git better. Do not follow the instructions below blindly. Specifically, make sure you know how [references](http://git-scm.com/book/en/Git-Internals-Git-References) and [refspecs](http://git-scm.com/book/en/Git-Internals-The-Refspec) work.
 
@@ -148,7 +146,7 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
       (Var("git.chromium.org")) + '/v8/v8.git@aee41f5d4de09a9ffc245eaea459a75331b6f94d',
     # ...
     ```
-    As the same branch can be used for more than one release, the commit at the tip of the branch might not be the one corresponding to the release we want. Use `git log` or `git svn find-rev` to determine the SHA1 hash determined above, and then reset to it:
+    As the same branch can be used for more than one release, the commit at the tip of the branch might not be the one corresponding to the release we want. Use `git log` to determine the SHA1 hash determined above, and then reset to it:
     ```sh
     git checkout my-upstream-copy
     git reset --hard <SHA1>
@@ -200,7 +198,7 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
 
     Assuming we are tracking **linux-beta** and it is now at release **30.0.1599.66**. This is the tag/release we will rebase onto. Chromium's git repository uses tags a bit differently than most git projects: while most project use a tag to refer to a commit part of a certain branch and can be accessed by traversing this branch, Chromium's release tags point to a single commit descending from a branch but not referenced by it. The sole purpose of this commit is to update `DEPS` and `.DEPS.git` so that Chromium's dependencies are at the correct revisions.
 
-    In other words: going to OmahaProxy and looking at the _true branch_ corresponding to **30.0.1599.66**, it is possible to see that it comes from the branch **1599_59**. In git, it means one can fetch and follow `refs/branch-heads/1599_59` containing all commits from trunk/master that have been merged into the 1599_59 branch, but with outdated versions of `DEPS` and `.DEPS.git`. The tag `refs/tags/30.0.1599.66`, on the other hand, points to a commit fixing `DEPS` and `.DEPS.git` that is a direct child of the commit in `refs/branch-heads/1599_59` but is **not** part of that branch.
+    In other words: looking at the "1599" part of **30.0.1599.66**, it is possible to see that it comes from the branch **1599**. In git, it means one can fetch and follow `refs/branch-heads/1599` containing all commits from master that have been merged into the 1599 branch, but with outdated versions of `DEPS` and `.DEPS.git`. The tag `refs/tags/30.0.1599.66`, on the other hand, points to a commit fixing `DEPS` and `.DEPS.git` that is a direct child of the commit in `refs/branch-heads/1599` but is **not** part of that branch.
 
 1. Fetch the new Chromium tag and create a new `upstream` branch.
 
