@@ -117,6 +117,7 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
 
     And, if you haven't done so, add your remote to your checkout:
     ```sh
+    cd v8
     git remote add my-fork git@github.com:myusername/v8-crosswalk.git
     ```
 
