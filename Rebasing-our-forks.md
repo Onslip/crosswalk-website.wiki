@@ -68,7 +68,7 @@ Let's start with the dependency deepest down the stack we have: Blink. Most of t
 
 1. Fetch the new Blink branch and create a new `upstream` branch.
 
-    This use of `git fetch` is a bit unusual, and it assumes your `origin` remote points to a read-write checkout of blink-crosswalk, such as `git@github.com:myusername/blink-crosswalk.git`.
+    This use of `git fetch` is a bit unusual:
     ```sh
     git fetch https://chromium.googlesource.com/chromium/blink.git branch-heads/chromium/1599:my-upstream-copy
     ```
