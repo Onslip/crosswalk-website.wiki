@@ -70,7 +70,7 @@ Let's start with the dependency deepest down the stack we have: Blink. Most of t
 
     This use of `git fetch` is a bit unusual:
     ```sh
-    git fetch https://chromium.googlesource.com/chromium/blink.git branch-heads/chromium/1599:my-upstream-copy
+    git fetch https://chromium.googlesource.com/chromium/blink.git branch-heads/chromium/<BUILD_NUM:1599>:my-upstream-copy
     ```
     A new local branch called `my-upstream-copy` should now exist and be visible if you call `git branch`.
 
