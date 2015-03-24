@@ -109,7 +109,7 @@ This means Blink needs to be at revision **59c766688e9de7eecb38047114f22801088d7
     ```
 
 ## Rebasing v8-crosswalk
-The rebasing process for v8-crosswalk is very similar to the one for blink-crosswalk. The differences are in some branch names upstream, and we always carry the SIMD.JS patches on top of upstream.
+The rebasing process for v8-crosswalk is very similar to the one for blink-crosswalk. The differences are in some branch names upstream, and we always carry the SIMD.js patches on top of upstream.
 
 The parts of the process that are similar to blink-crosswalk have shorter descriptions here. Please refer to the blink-crosswalk section for more detailed explanations of each step. It's not possible to emphasize enough how important it is not to follow the steps blindly, so read up and understand what is going on first.
 
