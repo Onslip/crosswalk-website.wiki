@@ -208,6 +208,12 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
     git branch crosswalk-1/28.0.1500.36 master
     ```
 
+    or with stable etc:
+    ```sh
+    git branch crosswalk-11/40.0.2214.28 crosswalk-11/40.0.2200.2
+    ```
+
+
 1. Determine the new Chromium release that is going to be used.
 
     Assuming we are tracking **linux-beta** and it is now at release **30.0.1599.66**. This is the tag/release we will rebase onto. Chromium's git repository uses tags a bit differently than most git projects: while most project use a tag to refer to a commit part of a certain branch and can be accessed by traversing this branch, Chromium's release tags point to a single commit descending from a branch but not referenced by it. The sole purpose of this commit is to update `DEPS` and `.DEPS.git` so that Chromium's dependencies are at the correct revisions.
