@@ -299,9 +299,9 @@ Now that the forks themselves have been updated, we need to work on the Crosswal
     For new releases in the stabilization branch, only the `PATCH` number is updated, as we are always tracking the same Chromium milestone. For example, if Crosswalk's current version is **1.28.52.3** and we are updating our Chromium from 28.0.1500.36 to 28.0.1500.72, the new version will be **1.28.52.4**.
 
     These version numbers need to be updated in the following files:
-    * `VERSION`
-    * `packaging/crosswalk-bin.spec`
-    * `packaging/crosswalk-libs.spec`
+    * `src/xwalk/VERSION`
+    * `src/xwalk/packaging/crosswalk-bin.spec`
+    * `src/xwalk/packaging/crosswalk-libs.spec`
 
 1. Update `DEPS.xwalk`.
 
