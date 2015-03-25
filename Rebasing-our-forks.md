@@ -45,9 +45,13 @@ Let's start with the dependency deepest down the stack we have: Blink. Most of t
 1. Back up the existing `master` branch.
 
     As mentioned above, since the `master` branch is going to have its history changed, it must be backed up into a history branch first. For example, if we are currently tracking Chromium release 28.0.1500.36, a branch called `crosswalk-1/28.0.1500.36` must be created. You can find that in `src/chrome/VERSION` (in chromium-crosswalk).
-
+    If you track master:
     ```sh
     git branch crosswalk-1/28.0.1500.36 master
+    ```	
+    if you track for example stable(the backup branch is already there, but you have to create branch for you new changes)(first is new version, second is previous croswalk version in branch you track):
+    ```sh
+    git branch crosswalk-12/41.0.2272.101 origin/crosswalk-12/41.0.2272.74
     ```
 
 1. Determine the new Blink branch and revision that are going to be used.
@@ -82,11 +86,14 @@ Let's start with the dependency deepest down the stack we have: Blink. Most of t
 
 1. Rebase existing fork-specific changes in `master` on top of the new `upstream` branch.
 
-    1. In the trivial case, we have no fork-specific commits on top of the upstream ones (yay). This means both `master` (and `crosswalk-1/28.0.1500.36`) point to the same commit as `my-upstream-copy`). Updating `master` should be very simple: just make it point to the same change as the new `upstream` branch.
+    1. In the trivial case, we have no fork-specific commits on top of the upstream ones (yay). This means both `master` (and `crosswalk-1/28.0.1500.36`) point to the same commit as `my-upstream-copy`). Updating `master` should be very simple: just make it point to the same change as the new `upstream` branch. You can check that if there is crosswalk related commits at the top of git log.
+    If you track master
     ```sh
-    git checkout master
+    git checkout master  # or your new branch
     git reset --hard my-upstream-copy
     ```
+    
+
 
     1. If we do have commits on top of the upstream ones, we need to check which of them are still relevant and re-apply those which are.
 
@@ -94,7 +101,7 @@ Let's start with the dependency deepest down the stack we have: Blink. Most of t
 
         Note that there some manual effort is required here: there are likely going to be a lot of conflicts, so you need to check the commits, remove some and adjust some others. Also note that the automatic merge commits from GitHub will be lost.
         ```sh
-        git checkout master
+        git checkout master #or your new branch
         git rebase -i my-upstream-copy # Choose the right commits, resolve conflicts.
         ```
 
@@ -127,6 +134,12 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
     ```sh
     git branch crosswalk-11/40.0.2214.28 master
     ```
+    or with stable etc:
+    ```sh
+    git branch crosswalk-11/40.0.2214.28 crosswalk-11/40.0.2200.2
+    ```
+
+
 
 1. Determine the new Chromium branch and revision that are going to be used.
 
@@ -157,13 +170,13 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
 
     1. In the trivial case (ie. we have no commits on top of upstream):
     ```sh
-    git checkout master
+    git checkout master #or your specifig
     git reset --hard my-upstream-copy
     ```
 
     1. If we do have commits of our own, use `git log` to check if some of the commit messages say certain commits can be safely removed when moving to a newer V8 release, then rebase:
     ```sh
-    git checkout master
+    git checkout master # or your specifig
     git rebase -i my-upstream-copy # Choose the right commits, resolve conflicts.
     ```
 
