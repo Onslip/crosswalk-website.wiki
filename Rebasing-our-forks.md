@@ -294,14 +294,14 @@ Now that the forks themselves have been updated, we need to work on the Crosswal
 
     Quick recap: Crosswalk follows a `MAJOR.MINOR.BUILD.PATCH` versioning scheme. See our [Release Methodology](Release-methodology) page for an explanation of each of those numbers.
 
-    For development branch rebases, we need to bump the `MAJOR` and `MINOR` numbers: `MAJOR` needs to be increased by 1, while `MINOR` is the major number of the new Chromium release we are going to track. For example, if Crosswalk's current version is **1.28.52.3** and we are now tracking Chromium 30.0.1599.66, the new Crosswalk version number should be **2.30.0.0**.
-
-    For new releases in the stabilization branch, only the `PATCH` number is updated, as we are always tracking the same Chromium milestone. For example, if Crosswalk's current version is **1.28.52.3** and we are updating our Chromium from 28.0.1500.36 to 28.0.1500.72, the new version will be **1.28.52.4**.
+    When moving to a new Chromium milestone, we need to bump the `MINOR` number: this is the major number of the new Chromium release we are going to track. For example, if Crosswalk's current version is **1.28.52.3** and we are now tracking Chromium 30.0.1599.66, the new Crosswalk version number should be **1.30.52.3**.
 
     These version numbers need to be updated in the following files:
     * `src/xwalk/VERSION`
     * `src/xwalk/packaging/crosswalk-bin.spec`
     * `src/xwalk/packaging/crosswalk-libs.spec`
+
+    For new releases in the stabilization branch where we are just moving to a more recent version of the same Chromium milestone, nothing needs to be done.
 
 1. Update `DEPS.xwalk`.
 
