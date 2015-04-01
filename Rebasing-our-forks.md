@@ -324,7 +324,7 @@ Now that the forks themselves have been updated, we need to work on the Crosswal
 
     cd /path/to/chromium-crosswalk
     python build/gyp_chromium
-    ninja -C out/Debug content_shell
+    ninja -C out/Release content_shell
     ```
 
     There is nothing too special above, you just need to tell `gclient` to fetch the new dependencies, build content shell and then run it to verify everything is working. The exact way you build the `content_shell` target (with `ninja` or with `make` etc) is irrelevant. Building in debug mode is recommended in order to build assertions and other parts of the code ignored in a release build.
@@ -336,8 +336,8 @@ Now that the forks themselves have been updated, we need to work on the Crosswal
     ```sh
     cd /path/to/chromium-crosswalk
     python xwalk/gyp_xwalk # Optional arguments etc etc.
-    ninja -C out/Debug xwalk_builder
-    ./out/Debug/xwalk_unittest # and others
+    ninja -C out/Release xwalk_builder
+    ./out/Release/xwalk_unittest # and others
     ```
 
     Again, the exact command line arguments are not described above, and can be found in other pages. The important part is that you must build Crosswalk and test it. Try doing that with as many platforms as you can, such as Android and Tizen as well.
