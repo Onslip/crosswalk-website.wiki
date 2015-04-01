@@ -3,12 +3,11 @@ Welcome to the Crosswalk Project developer's wiki.
 
 Here you will find developer notes and information related to the Crosswalk project. The information on this portion
 of the website is subject to change. Information that many people reference on a frequent basis is periodically pruned
-out of the wiki and planted in the higher level documentation under either [Documentation](#documentation) or
-[Contribute](#contribute).
+out of the wiki and planted in the higher level documentation under either [Documentation](https://crosswalk-project.org/documentation)
+or [Contribute](https://crosswalk-project.org/contribute).
 
 ## For Application Developers
 
-* [Getting started with Crosswalk](#documentation/getting_started)
 * [Crosswalk Command Line Options](wiki/Crosswalk-Command-Line-Options)
 * [Experimental JS APIs](wiki/Experimental-APIs)
 * [Crosswalk Extensions](wiki/Crosswalk-Extensions)
@@ -30,12 +29,9 @@ out of the wiki and planted in the higher level documentation under either [Docu
 If you have any question on how to use Crosswalk you can ask on IRC. On freenode.net, we hang out on the #crosswalk channel.
 
 ## For Developers
-* [Building Crosswalk](#contribute/building_crosswalk)
-* [Contributing Code](#contribute/contributing-code)
 * [Intent to Implement](https://crosswalk-project.org/#contribute/contributing-code/Declare-your-%22intent-to-implement%22)
 * [Crosswalk and downstream Chromium](wiki/Downstream-Chromium)
 * [Development Mailing List (only about development of Crosswalk itself)](https://lists.crosswalk-project.org/mailman/listinfo/crosswalk-dev)
-* [Crosswalk Reviewer Policy](#contribute/reviewer_policy)
 * [Development Tasks](wiki/Development-Tasks)
 * [Standardization Tasks](wiki/Standardization-Tasks)
 * [[Crosswalk on Android]]
