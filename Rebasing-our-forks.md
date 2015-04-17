@@ -262,13 +262,12 @@ The first and simplest test is just verifying if any change actually needs to be
 
 1. Update your `GYP_DEFINES` as per setup instructions on [Ozone-Wayland](https://github.com/01org/ozone-wayland) page.
 
-1. Make sure `gyp_chromium` is run so that the Content Shell target is generated. Otherwise, `gclient sync` will run `xwalk_gyp` last and we are not interested in Crosswalk yet:
+1. Configure and build Crosswalk:
 
     ```sh
-    gclient sync
     cd src
-    ./build/gyp_chromium
-    ninja -C out/Release content_shell
+    ./xwalk/gyp_xwalk
+    ninja -C out/Release xwalk  # Not xwalk_builder!
     ```
 
 1. Check that it works:
@@ -283,7 +282,7 @@ If you are able to see Crosswalk running inside your Weston instance, everything
 
 If building or running Crosswalk fails, make sure there isn't another Ozone-Wayland branch tracking your milestone, or that there aren't additional commits in the branch you are using that fixes your issues. If that is the case, just adjust the commit has in Crosswalk's `DEPS.xwalk` and go back to the tests described above. In any of those cases, make sure the patches in `src/ozone/patches` that are relevant to Crosswalk are properly applied in chromium-crosswalk. Particularly, make sure the versions in chromium-crosswalk are in sync with the ones in Ozone-Wayland.
 
-In case no existing commit fixes your issues, you will need to fix Ozone-Wayland for your branch and coordinate with Oz-Wl team (such as Tiago Vignatti and Kalyan Kondapally). Build problems are normally caused by changes in the Chromium code (changes in method signatures, files being moved around etc). Building Chromium and Crosswalk in C++11 mode (using either clang or g++ with `-std=gnu++11`) is very helpful and makes it easy to catch things such as method changes, especially virtual ones. Runtime crashes can be debugged by building Content Shell or Crosswalk in Debug mode and later calling GDB (`gdb --args ./out/Debug/content_shell --single-process foo.html`).
+In case no existing commit fixes your issues, you will need to fix Ozone-Wayland for your branch and coordinate with the Ozone-Wayland team (Kalyan Kondapally and Joone Hur). Build problems are normally caused by changes in the Chromium code (changes in method signatures, files being moved around etc). Runtime crashes can be debugged by building Content Shell or Crosswalk in Debug mode and later calling GDB (`gdb --args ./out/Debug/content_shell --single-process foo.html`).
 
 After things are working, update Crosswalk's `DEPS.xwalk` and go back to the tests described above.
 
