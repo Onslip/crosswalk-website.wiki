@@ -240,7 +240,7 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
     git reset --hard my-upstream-copy
     ```
 
-    1. If we do have commits of our own, use `git log` to check if some of the commit messages say certain commits can be safely removed when moving to a newer Chromium release, then rebase:
+    1. If we do have commits of our own, use `git log` to check if some of the commit messages say certain commits can be safely removed when moving to a newer Chromium release, for examble version update commits for DEPS file , then rebase:
     ```sh
     git checkout master
     git rebase -i my-upstream-copy # Choose the right commits, resolve conflicts.
