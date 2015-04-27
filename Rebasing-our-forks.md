@@ -300,8 +300,6 @@ Now that the forks themselves have been updated, we need to work on the Crosswal
 
     After that, `chromium_crosswalk_rev`, `blink_crosswalk_rev` and `v8_crosswalk_rev` need to point to the new SHA1 hashes in chromium-crosswalk, blink-crosswalk and v8-crosswalk, respectively (including the Crosswalk commits that might exist on top of the upstream ones). You can use `git rev-parse HEAD` or `git log` to determine the SHA1 hashes. Additionally, you have to set `blink_upstream_rev`, which is the SVN commit number of the latest upstream Blink commit we are pulling. It can be obtained by running `git log` in blink-crosswalk and checking the line that says something like _git-svn-id: svn://svn.chromium.org/blink/branches/chromium/2311@191638 bbb929c8-8fbe-4397-9dbb-9b2b20218538_. The **191638** part there is the SVN commit number.
 
-    Last, update the blink-crosswalk, chromium-crosswalk and v8-crosswalk lines in the `deps_xwalk` dictionary to point to **your fork**, since you have not pushed your new branches and changes to `crosswalk-project`'s repositories yet. Doing so is also useful to let others fetch the changes from your fork and help updating Crosswalk's code if necessary.
-
 1. Smoke-test the fork updates.
 
     The first way to verify your rebases went well and nothing is broken is to build Chromium's content shell. You should already be familiar with content shell, so let's go directly to the commands:
