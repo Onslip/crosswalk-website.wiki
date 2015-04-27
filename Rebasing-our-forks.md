@@ -48,10 +48,12 @@ Let's start with the dependency deepest down the stack we have: Blink. Most of t
     If you track master:
     ```sh
     git branch crosswalk-1/28.0.1500.36 master
+    git push my-fork crosswalk-1/28.0.1500.36
     ```	
     if you track for example stable(the backup branch is already there, but you have to create branch for you new changes)(first is new version, second is previous croswalk version in branch you track):
     ```sh
     git branch crosswalk-12/41.0.2272.101 origin/crosswalk-12/41.0.2272.74
+    git push my-fork crosswalk-12/41.0.2272.101
     ```
 
 1. Determine the new Blink branch and revision that are going to be used.
@@ -109,7 +111,6 @@ Let's start with the dependency deepest down the stack we have: Blink. Most of t
 
     Your new commits will have to be tested with Crosswalk (and Chromium) later, so you need to push them to your fork first.
     ```sh
-    git push my-fork crosswalk-1/28.0.1500.36
     git push -f my-fork master
     ```
 
@@ -133,10 +134,12 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
     Assuming we are currently tracking Chromium release 40.0.2214.28:
     ```sh
     git branch crosswalk-11/40.0.2214.28 master
+    git push crossalk-11/40.0.2214.28
     ```
     or with stable etc:
     ```sh
     git branch crosswalk-11/40.0.2214.28 crosswalk-11/40.0.2200.2
+    git push crossalk-11/40.0.2214.28
     ```
 
 
@@ -183,7 +186,6 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
 1. Push your new branches to your fork.
 
     ```sh
-    git push my-fork crosswalk-1/28.0.1500.36
     git push -f my-fork master
     ```
 
@@ -206,11 +208,13 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
     Assuming we are currently tracking Chromium release 28.0.1500.36:
     ```sh
     git branch crosswalk-1/28.0.1500.36 master
+    git push crosswalk-1/28.0.1500.36
     ```
 
     or with stable etc:
     ```sh
     git branch crosswalk-11/40.0.2214.28 crosswalk-11/40.0.2200.2
+    git push crosswalk-11/40.0.2214.28
     ```
 
 
@@ -245,7 +249,6 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
 1. Push your new branches to your fork.
 
     ```sh
-    git push my-fork crosswalk-1/28.0.1500.36
     git push -f my-fork master
     ```
 
