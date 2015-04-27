@@ -44,7 +44,7 @@ Let's start with the dependency deepest down the stack we have: Blink. Most of t
 
 1. Back up the existing `master` branch.
 
-    As mentioned above, since the `master` branch is going to have its history changed, it must be backed up into a history branch first. For example, if we are currently tracking Chromium release 28.0.1500.36, a branch called `crosswalk-1/28.0.1500.36` must be created. You can find that in `src/chrome/VERSION` (in chromium-crosswalk).
+    As mentioned above, since the `master` branch is going to have its history changed, it must be backed up into a history branch first. For example, if we are currently tracking Chromium release 28.0.1500.36, a branch called `crosswalk-1/28.0.1500.36` must be created. You can find that in `src/chrome/VERSION` (in chromium-crosswalk). You can check the Crosswalk version from `src/xwalk/VERSION`.
     If you track master:
     ```sh
     git branch crosswalk-1/28.0.1500.36 master
