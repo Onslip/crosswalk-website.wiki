@@ -1,4 +1,4 @@
-This is a small set of instructions for creating a Crosswalk tarball from a git checkout. The generated tarball is around XXM in size, and does not contain huge items such as NaCl toolchains and Blink layout tests.
+This is a small set of instructions for creating a Crosswalk tarball from a git checkout. The generated tarball is around 300M in size, and does not contain huge items such as NaCl toolchains and Blink layout tests.
 
 ## Prerequisites
 
