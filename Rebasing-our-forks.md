@@ -292,6 +292,19 @@ After things are working, update Crosswalk's `DEPS.xwalk` and go back to the tes
 ## Updating Crosswalk itself
 Now that the forks themselves have been updated, we need to work on the Crosswalk part of the rebase. It can be divided in two parts: first, smoke-test your fork changes by building content shell, then update Crosswalk's code since some of the Chromium (and maybe V8) features it uses have changed (this is very much likely if you are tracking a new milestone, whereas stable updated should be fairly painless in this regard).
 
+1. Update version numbers in Crosswalk.
+
+    Quick recap: Crosswalk follows a `MAJOR.MINOR.BUILD.PATCH` versioning scheme. See our [Release Methodology](Release-methodology) page for an explanation of each of those numbers.
+
+    When moving to a new Chromium milestone, we need to bump the `MINOR` number: this is the major number of the new Chromium release we are going to track. For example, if Crosswalk's current version is **1.28.52.3** and we are now tracking Chromium 30.0.1599.66, the new Crosswalk version number should be **1.30.52.3**.
+
+    These version numbers need to be updated in the following files:
+    * `src/xwalk/VERSION`
+    * `src/xwalk/packaging/crosswalk-bin.spec`
+    * `src/xwalk/packaging/crosswalk-libs.spec`
+
+    For new releases in the stabilization branch where we are just moving to a more recent version of the same Chromium milestone, nothing needs to be done.
+
 1. Update `DEPS.xwalk`.
 
     This should not require many explanations: it is the file used to generate `.gclient-xwalk` and determines where we fetch Blink, Chromium and V8 from and at what revision.
