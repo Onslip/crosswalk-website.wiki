@@ -83,13 +83,14 @@ For example, if version 11.40.277.0 is to be promoted, your checkout must be at 
    ./bin/build-release.sh -p crosswalk -t beta -f
    ```
 
-1. Bump Crosswalk's version in the `master` branch. You need to bump the major number in `VERSION` and `packaging/crosswalk.spec`. This is one of the very rare cases where it is OK to push without sending a pull request.
+1. Bump Crosswalk's version in the `master` branch. You need to bump the major number in `VERSION` and the spec files in `packaging/`. This is one of the very rare cases where it is OK to push without sending a pull request.
    ```sh
    cd src/xwalk
    git checkout master
    $EDITOR VERSION
-   $EDITOR packaging/crosswalk.spec
-   git add VERSION packaging/crosswalk.spec
+   $EDITOR packaging/crosswalk-bin.spec
+   $EDITOR packaging/crosswalk-libs.spec
+   git add VERSION packaging/*.spec
    git commit -m 'Bump major version to 12.'
    git push origin master
    ```
