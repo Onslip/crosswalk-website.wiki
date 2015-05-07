@@ -39,6 +39,7 @@ If you have any question on how to use Crosswalk you can ask on IRC. On freenode
 * [Remote debugging xwalk on Tizen 2.1] (wiki/Remote-debugging-xwalk-on-Tizen-2.1)
 
 ## For the release team
+* [Creating a Crosswalk tarball](wiki/Create-Crosswalk-tarball)
 * [[Crosswalk branching instructions]]
 * [[Rebasing our forks]]
 

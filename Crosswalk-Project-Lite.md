@@ -33,7 +33,8 @@ Crosswalk Project Lite is developed in a separte branch, though we will consider
 
 <li>
  <p>The first time the application runs, the following UI dialog is displayed:</p>
- <p><img src='https://crosswalk-project.org/assets/crosswalk-lite-uncompress-dialog.png'></p>
+<!-- <p><img src='https://crosswalk-project.org/assets/crosswalk-lite-uncompress-dialog.png'></p>-->
+ <p><img src='https://github.com/crosswalk-project/crosswalk-website/blob/master/www/assets/crosswalk-lite-uncompress-dialog.png' width="40%"></p>
 </li>
 </ol>
 
