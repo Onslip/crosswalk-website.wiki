@@ -136,12 +136,12 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
     Assuming we are currently tracking Chromium release 40.0.2214.28:
     ```sh
     git branch crosswalk-11/40.0.2214.28 master
-    git push crossalk-11/40.0.2214.28
+    git push my-fork crossalk-11/40.0.2214.28
     ```
     or with stable etc:
     ```sh
     git branch crosswalk-11/40.0.2214.28 crosswalk-11/40.0.2200.2
-    git push crossalk-11/40.0.2214.28
+    git push my-fork crossalk-11/40.0.2214.28
     ```
 
     Remember also update your local copy from origin if there are changes.
@@ -211,13 +211,13 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
     Assuming we are currently tracking Chromium release 28.0.1500.36:
     ```sh
     git branch crosswalk-1/28.0.1500.36 master
-    git push crosswalk-1/28.0.1500.36
+    git push my-fork crosswalk-1/28.0.1500.36
     ```
 
     or with stable etc:
     ```sh
     git branch crosswalk-11/40.0.2214.28 crosswalk-11/40.0.2200.2
-    git push crosswalk-11/40.0.2214.28
+    git push my-fork crosswalk-11/40.0.2214.28
     ```
 
     Remember also update your local copy from origin if there are changes.
