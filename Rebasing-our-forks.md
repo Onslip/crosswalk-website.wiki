@@ -282,7 +282,7 @@ The first and simplest test is just verifying if any change actually needs to be
     ```sh
     cd src
     weston &
-    ./out/Release/xwalk /path/to/some/page.html
+    ./out/Release/xwalk http://google.com
     ```
 
 If you are able to see Crosswalk running inside your Weston instance, everything is fine and your work is done.
