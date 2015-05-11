@@ -47,16 +47,16 @@ Let's start with the dependency deepest down the stack we have: Blink. Most of t
     As mentioned above, since the `master` branch is going to have its history changed, it must be backed up into a history branch first. For example, if we are currently tracking Chromium release 28.0.1500.36, a branch called `crosswalk-1/28.0.1500.36` must be created. You can find that in `src/chrome/VERSION` (in chromium-crosswalk). You can check the Crosswalk version from `src/xwalk/VERSION`.
     If you track master:
     ```sh
+    git reset origin/master # if someone is rebased after you last one.
     git branch crosswalk-1/28.0.1500.36 master
     git push my-fork crosswalk-1/28.0.1500.36
     ```	
     if you track for example stable(the backup branch is already there, but you have to create branch for you new changes)(first is new version, second is previous croswalk version in branch you track):
     ```sh
+    #checkout newest commit
     git branch crosswalk-12/41.0.2272.101 origin/crosswalk-12/41.0.2272.74
     git push my-fork crosswalk-12/41.0.2272.101
     ```
-    Remember also update your local copy from origin if there are changes.
-
 
 1. Determine the new Blink branch and revision that are going to be used.
 
@@ -135,17 +135,16 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
 
     Assuming we are currently tracking Chromium release 40.0.2214.28:
     ```sh
+    git reset --hard origin/master
     git branch crosswalk-11/40.0.2214.28 master
     git push my-fork crossalk-11/40.0.2214.28
     ```
     or with stable etc:
     ```sh
+    #get latest
     git branch crosswalk-11/40.0.2214.28 crosswalk-11/40.0.2200.2
     git push my-fork crossalk-11/40.0.2214.28
     ```
-
-    Remember also update your local copy from origin if there are changes.
-
 
 1. Determine the new Chromium branch and revision that are going to be used.
 
@@ -210,17 +209,17 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
 
     Assuming we are currently tracking Chromium release 28.0.1500.36:
     ```sh
+    git reset --hard origin/master
     git branch crosswalk-1/28.0.1500.36 master
     git push my-fork crosswalk-1/28.0.1500.36
     ```
 
     or with stable etc:
     ```sh
+    #get latest
     git branch crosswalk-11/40.0.2214.28 crosswalk-11/40.0.2200.2
     git push my-fork crosswalk-11/40.0.2214.28
     ```
-
-    Remember also update your local copy from origin if there are changes.
 
 1. Determine the new Chromium release that is going to be used.
 
