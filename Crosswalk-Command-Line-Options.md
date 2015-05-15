@@ -13,6 +13,7 @@ In the examples below, the Crosswalk binary is denoted with `xwalk`. On Windows,
 ```--remote-debugging-port``` | Enable remote debugging on the given localhost port. | ```xwalk --remote-debugging-port=9222```<br>Access 'http://localhost:9222' in a Chrome browser to see all inspectable pages running under Crosswalk.
 ```--list-features-flags``` | List all the feature flags for Crosswalk. | ```xwalk --list-features-flags```<br>Display a list of all the feature flags for Crosswalk and the command line argument to switch them on or off.
 ```--proprietary-codec-lib-path``` | Load the specified FFmpeg library, only works on Linux OS.<br> The pre-built FFmpeg library doesn't ship with the necessary codecs for patented media formats, i.e. mp3, mp4.<br> Alternatively, developers can try to use the library from matching Chrome version. | ```xwalk --proprietary-codec-lib-path=/opt/google/chrome/libffmpegsumo.so```<br> Load the specified FFmpeg library that supports proprietary codecs rather than the pre-build one.
+```--enable-proguard``` | Enable proguard to shrink and obfuscate java classes of Crosswalk and Chromium, only works with embedded mode. | ```xwalk --enable-proguard --mode=embedded``` 
 
 ## xwalkctl command line options
 
