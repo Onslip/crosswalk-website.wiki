@@ -55,7 +55,7 @@ Let's start with the dependency deepest down the stack we have: Blink. Most of t
     ```sh
     #checkout newest commit
     git branch crosswalk-12/41.0.2272.101 origin/crosswalk-12/41.0.2272.74
-    git push my-fork crosswalk-12/41.0.2272.101
+    #no need to push yet, if you do so you have to force push later
     ```
 
 
@@ -144,7 +144,6 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
     ```sh
     #get latest
     git branch crosswalk-11/40.0.2214.28 crosswalk-11/40.0.2200.2
-    git push my-fork crossalk-11/40.0.2214.28
     ```
 
 1. Determine the new Chromium branch and revision that are going to be used.
@@ -219,7 +218,6 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
     ```sh
     #get latest
     git branch crosswalk-11/40.0.2214.28 crosswalk-11/40.0.2200.2
-    git push my-fork crosswalk-11/40.0.2214.28
     ```
 
 1. Determine the new Chromium release that is going to be used.
