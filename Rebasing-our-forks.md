@@ -258,6 +258,10 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
 ## Updating Crosswalk itself
 Now that the forks themselves have been updated, we need to work on the Crosswalk part of the rebase. It can be divided in two parts: first, smoke-test your fork changes by building content shell, then update Crosswalk's code since some of the Chromium (and maybe V8) features it uses have changed (this is very much likely if you are tracking a new milestone, whereas stable updated should be fairly painless in this regard).
 
+1. Reset you copy to origin
+    *'cd xwalk'
+    *'git reset --hard origin/master'
+
 1. Update version numbers in Crosswalk.
 
     Quick recap: Crosswalk follows a `MAJOR.MINOR.BUILD.PATCH` versioning scheme. See our [Release Methodology](Release-methodology) page for an explanation of each of those numbers.
