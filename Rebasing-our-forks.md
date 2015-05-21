@@ -58,6 +58,15 @@ Let's start with the dependency deepest down the stack we have: Blink. Most of t
     git push my-fork crosswalk-12/41.0.2272.101
     ```
 
+
+1. Fetch the new Blink branch and create a new `upstream` branch.
+
+    This use of `git fetch` is a bit unusual:
+    ```sh
+    git fetch https://chromium.googlesource.com/chromium/blink.git branch-heads/chromium/<BUILD_NUM:1599>:my-upstream-copy
+    ```
+    A new local branch called `my-upstream-copy` should now exist and be visible if you call `git branch`.
+
 1. Determine the new Blink branch and revision that are going to be used.
 
     Let us assume we are working on Crosswalk's development branch (`master`). We look at the proper row (linux-beta) in OmahaProxy, and determine its version number is **30.0.1599.66**. From this we can figure out the branch version used **1599**.
@@ -71,22 +80,14 @@ Let's start with the dependency deepest down the stack we have: Blink. Most of t
      (Var("git.chromium.org")) + '/chromium/blink.git@59c766688e9de7eecb38047114f22801088d7d24',
     # ...
     ```
-
     This means Blink needs to be at revision **59c766688e9de7eecb38047114f22801088d7d24**.
-
-1. Fetch the new Blink branch and create a new `upstream` branch.
-
-    This use of `git fetch` is a bit unusual:
-    ```sh
-    git fetch https://chromium.googlesource.com/chromium/blink.git branch-heads/chromium/<BUILD_NUM:1599>:my-upstream-copy
-    ```
-    A new local branch called `my-upstream-copy` should now exist and be visible if you call `git branch`.
 
     As the same branch can be used for more than one release, the commit at the tip of the branch might not be the one corresponding to the release we want. If it's different then reset to it:
     ```sh
     git checkout my-upstream-copy
     git reset --hard <SHA1>
     ```
+
 
 1. Rebase existing fork-specific changes in `master` on top of the new `upstream` branch.
 
