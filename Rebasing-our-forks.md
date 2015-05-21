@@ -47,6 +47,7 @@ Let's start with the dependency deepest down the stack we have: Blink. Most of t
     As mentioned above, since the `master` branch is going to have its history changed, it must be backed up into a history branch first. For example, if we are currently tracking Chromium release 28.0.1500.36, a branch called `crosswalk-1/28.0.1500.36` must be created. You can find that in `src/chrome/VERSION` (in chromium-crosswalk). You can check the Crosswalk version from `src/xwalk/VERSION`.
     If you track master:
     ```sh
+    git fetch origin
     git reset --hard origin/master # if someone is rebased after you last one.
     git branch crosswalk-1/28.0.1500.36 origin/master
     git push my-fork crosswalk-1/28.0.1500.36
@@ -136,6 +137,7 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
 
     Assuming we are currently tracking Chromium release 40.0.2214.28:
     ```sh
+    git fetch origin
     git reset --hard origin/master
     git branch crosswalk-11/40.0.2214.28 origin/master
     git push my-fork crossalk-11/40.0.2214.28
@@ -209,6 +211,7 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
 
     Assuming we are currently tracking Chromium release 28.0.1500.36:
     ```sh
+    git fetch origin
     git reset --hard origin/master
     git branch crosswalk-1/28.0.1500.36 origin/master
     git push my-fork crosswalk-1/28.0.1500.36
