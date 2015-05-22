@@ -14,6 +14,7 @@ or [Contribute](https://crosswalk-project.org/contribute).
 * [Remote Debugging on Android] (wiki/Remote-Debugging-on-Android)
 * [Remote Debugging on Tizen](wiki/Remote-Debugging-on-Tizen)
 * [Releases](wiki/Release-dates)
+* [[Release Methodology]]
 * [Presentation API Documentation] (wiki/presentation-api-manual)
 * [Web API support on different Android versions](wiki/webapi-support-on-different-versions)
 * [Crosswalk-based Cordova Android](wiki/crosswalk-cordova-android)
