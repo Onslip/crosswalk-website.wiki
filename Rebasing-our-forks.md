@@ -65,9 +65,9 @@ Let's start with the dependency deepest down the stack we have: Blink. Most of t
 
     This use of `git fetch` is a bit unusual:
     ```sh
-    git fetch https://chromium.googlesource.com/chromium/blink.git branch-heads/chromium/<BUILD_NUM:1599>:my-upstream-copy
+    git fetch https://chromium.googlesource.com/chromium/blink.git branch-heads/chromium/<BUILD_NUM:1599>:upstream-copy-mine
     ```
-    A new local branch called `my-upstream-copy` should now exist and be visible if you call `git branch`.
+    A new local branch called `upstream-copy-mine` should now exist and be visible if you call `git branch`.
 
 1. Determine the new Blink branch and revision that are going to be used.
 
@@ -86,18 +86,18 @@ Let's start with the dependency deepest down the stack we have: Blink. Most of t
 
     As the same branch can be used for more than one release, the commit at the tip of the branch might not be the one corresponding to the release we want. If it's different then reset to it:
     ```sh
-    git checkout my-upstream-copy
+    git checkout upstream-copy-mine
     git reset --hard <SHA1>
     ```
 
 
 1. Rebase existing fork-specific changes in `master` on top of the new `upstream` branch.
 
-    1. In the trivial case, we have no fork-specific commits on top of the upstream ones (yay). This means both `master` (and `crosswalk-1/28.0.1500.36`) point to the same commit as `my-upstream-copy`). Updating `master` should be very simple: just make it point to the same change as the new `upstream` branch. You can check that if there is crosswalk related commits at the top of git log.
+    1. In the trivial case, we have no fork-specific commits on top of the upstream ones (yay). This means both `master` (and `crosswalk-1/28.0.1500.36`) point to the same commit as `upstream-copy-mine`). Updating `master` should be very simple: just make it point to the same change as the new `upstream` branch. You can check that if there is crosswalk related commits at the top of git log.
     If you track master
     ```sh
     git checkout master  # or your new branch
-    git reset --hard my-upstream-copy
+    git reset --hard upstream-copy-mine
     ```
     
 
@@ -109,7 +109,7 @@ Let's start with the dependency deepest down the stack we have: Blink. Most of t
         Note that there some manual effort is required here: there are likely going to be a lot of conflicts, so you need to check the commits, remove some and adjust some others. Also note that the automatic merge commits from GitHub will be lost.
         ```sh
         git checkout master #or your new branch
-        git rebase -i my-upstream-copy # Choose the right commits, resolve conflicts.
+        git rebase -i upstream-copy-mine # Choose the right commits, resolve conflicts.
         ```
 
 1. Push your new branches to your fork.
@@ -157,10 +157,10 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
 1. Fetch the new V8 branch and create a new `upstream` branch.
 
     ```sh
-    git fetch https://chromium.googlesource.com/v8/v8.git +refs/tags/3.30.33.13:my-upstream-copy
+    git fetch https://chromium.googlesource.com/v8/v8.git +refs/tags/3.30.33.13:upstream-copy-mine
     ```
 
-    Verify the new branch `my-upstream-copy` has been created by running `git branch`.
+    Verify the new branch `upstream-copy-mine` has been created by running `git branch`.
 
     You need to check the correct SHA1 hash for V8 in the *_release_* `DEPS` file (ie. [chromium/src/+/40.0.2214.69/DEPS](https://chromium.googlesource.com/chromium/src/+/40.0.2214.69/DEPS)). In this file, we can see the following snippet:
     ```python
@@ -171,7 +171,7 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
     ```
     As the same branch can be used for more than one release, the commit at the tip of the branch might not be the one corresponding to the release we want. Use `git log` to determine the SHA1 hash determined above, and then reset to it:
     ```sh
-    git checkout my-upstream-copy
+    git checkout upstream-copy-mine
     git reset --hard <SHA1>
     ```
 
@@ -180,13 +180,13 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
     1. In the trivial case (ie. we have no commits on top of upstream):
     ```sh
     git checkout master #or your specifig
-    git reset --hard my-upstream-copy
+    git reset --hard upstream-copy-mine
     ```
 
     1. If we do have commits of our own, use `git log` to check if some of the commit messages say certain commits can be safely removed when moving to a newer V8 release, then rebase:
     ```sh
     git checkout master # or your specifig
-    git rebase -i my-upstream-copy # Choose the right commits, resolve conflicts.
+    git rebase -i upstream-copy-mine # Choose the right commits, resolve conflicts.
     ```
 
 1. Push your new branches to your fork.
@@ -235,23 +235,23 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
 1. Fetch the new Chromium tag and create a new `upstream` branch.
 
     ```sh
-    git fetch https://chromium.googlesource.com/chromium/src.git +refs/tags/30.0.1599.66:my-upstream-copy
+    git fetch https://chromium.googlesource.com/chromium/src.git +refs/tags/30.0.1599.66:upstream-copy-mine
     ```
 
-    Verify the new branch `my-upstream-copy` has been created by running `git branch`.
+    Verify the new branch `upstream-copy-mine` has been created by running `git branch`.
 
 1. Rebase existing fork-specific changes in `master` on top of the new `upstream` branch.
 
     1. In the trivial case (ie. we have no commits on top of upstream):
     ```sh
     git checkout master
-    git reset --hard my-upstream-copy
+    git reset --hard upstream-copy-mine
     ```
 
     1. If we do have commits of our own, use `git log` to check if some of the commit messages say certain commits can be safely removed when moving to a newer Chromium release, for examble version update commits for DEPS file , then rebase:
     ```sh
     git checkout master
-    git rebase -i my-upstream-copy # Choose the right commits, resolve conflicts.
+    git rebase -i upstream-copy-mine # Choose the right commits, resolve conflicts.
     ```
 
 1. Push your new branches to your fork.
