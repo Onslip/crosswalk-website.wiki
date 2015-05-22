@@ -54,6 +54,7 @@ Let's start with the dependency deepest down the stack we have: Blink. Most of t
     ```	
     if you track for example stable(the backup branch is already there, but you have to create branch for you new changes)(first is new version, second is previous croswalk version in branch you track):
     ```sh
+    git getch origin
     #checkout newest commit
     git branch crosswalk-12/41.0.2272.101 origin/crosswalk-12/41.0.2272.74
     #no need to push yet, if you do so you have to force push later
@@ -144,6 +145,7 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
     ```
     or with stable etc:
     ```sh
+    git fetch origin
     #get latest
     git branch crosswalk-11/40.0.2214.28 crosswalk-11/40.0.2200.2
     ```
@@ -219,6 +221,7 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
 
     or with stable etc:
     ```sh
+    git fetch origin
     #get latest
     git branch crosswalk-11/40.0.2214.28 crosswalk-11/40.0.2200.2
     ```
