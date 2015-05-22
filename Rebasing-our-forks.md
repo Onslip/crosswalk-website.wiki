@@ -51,15 +51,14 @@ Let's start with the dependency deepest down the stack we have: Blink. Most of t
     git reset --hard origin/master # if someone is rebased after you last one.
     git branch crosswalk-1/28.0.1500.36 origin/master
     git push my-fork crosswalk-1/28.0.1500.36
-    ```	
-    if you track for example stable(the backup branch is already there, but you have to create branch for you new changes)(first is new version, second is previous croswalk version in branch you track):
-    ```sh
-    git getch origin
-    #checkout newest commit
-    git branch crosswalk-12/41.0.2272.101 origin/crosswalk-12/41.0.2272.74
-    #no need to push yet, if you do so you have to force push later
     ```
-
+    If you track a beta/stable branch, backup branch is already there, but you have to create a branch for the new version:
+    ```sh
+    git fetch origin
+    # Checkout newest commit
+    git branch crosswalk-12/41.0.2272.101 origin/crosswalk-12/41.0.2272.74
+    # No need to push yet, if you do so you have to force push later.
+    ```
 
 1. Fetch the new Blink branch and create a new `upstream` branch.
 
@@ -263,9 +262,11 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
 ## Updating Crosswalk itself
 Now that the forks themselves have been updated, we need to work on the Crosswalk part of the rebase. It can be divided in two parts: first, smoke-test your fork changes by building content shell, then update Crosswalk's code since some of the Chromium (and maybe V8) features it uses have changed (this is very much likely if you are tracking a new milestone, whereas stable updated should be fairly painless in this regard).
 
-1. Reset you copy to origin
-    *'cd xwalk'
-    *'git reset --hard origin/master'
+1. Reset your copy to the upstream one
+   ```
+   cd src/xwalk
+   git reset --hard origin/<BRANCH>
+   ```
 
 1. Update version numbers in Crosswalk.
 
