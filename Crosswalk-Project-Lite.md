@@ -13,7 +13,7 @@ Some quick facts:
 * We do test Lite, but our main focus remains the mainstream Crosswalk. Also, because Lite diverges from Chromium more than Crosswalk does, there may be unexpected bugs
 * Eventually, if the optimizations done in Lite prove to be safe, they will be merged to the official Crosswalk releases
 
-Long term, we would like to improve Chromium, Blink and Crosswalk to modularize its features, so that specific features (like WebRTC) can be turned on at the time the users build an APK.
+Long term, we would like to improve Chromium, Blink and Crosswalk to modularize its features, so that specific features (like WebRTC) can be turned on at the time the users build an APK. The full list are located at [[Crosswalk-Lite-Disabled-Feature-List]]
 
 ## Join the project
 
