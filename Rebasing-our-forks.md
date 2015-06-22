@@ -265,6 +265,7 @@ Now that the forks themselves have been updated, we need to work on the Crosswal
 1. Reset your copy to the upstream one
    ```
    cd src/xwalk
+   git fetch origin
    git reset --hard origin/<BRANCH>
    ```
 
