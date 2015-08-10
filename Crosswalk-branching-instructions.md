@@ -40,7 +40,6 @@ For example, if version 11.40.277.0 is to be promoted, your checkout must be at 
 
 1. Create a new **v8-crosswalk** branch.
    * Make sure the commit your v8-crosswalk is at corresponds to the right hash (`v8_crosswalk_rev` in `src/xwalk/DEPS.xwalk`).
-   * Check V8's version number in `src/chrome/VERSION`.
    * Create the new branch.
    ```sh
    # Assuming you are at the right commit (see above)
