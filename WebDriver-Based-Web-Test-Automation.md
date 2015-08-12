@@ -59,5 +59,5 @@ This figure shows the processes of handling the "js" tests by WebDriver:
 ![WD-ref](assets/wd-test-automation/WD-ref-001.png).
 
 #Tests Development
-As stated previously, WebDriver web test engine supports all three types of web tests. This section will introduce the details about how to automate web tests by WebDriver web test automation. The section will not cover the general tests development and packing as the Crosswalk web tests project, [testkit-lite](https://github.com/testkit/testkit-lite) project and [WebDriver Based Behavior Driven Test](WebDriver-Based-Behavior-Driven-Test) have the detailed steps to show how to develop web tests for Crosswalk test framework. 
+As stated previously, WebDriver web test engine supports all three types of web tests. This section will introduce the details about how to automate web tests by WebDriver web test automation. The section will not cover the general tests development and packing as the Crosswalk web tests project, [testkit-lite](https://github.com/testkit/testkit-lite) project and [Behavior Driven Test Automation](Behavior-Driven-Test-Automation) have the detailed steps to show how to develop web tests for Crosswalk test framework. 
 
