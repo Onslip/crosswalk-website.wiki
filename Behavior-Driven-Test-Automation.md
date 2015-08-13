@@ -23,7 +23,7 @@ This solution implements Behavior-driven Development (abbreviated BDD) principle
 * Our solution implements BDD principles to allow users to use tests written in a ubiquitous language style to validate the web applications and web platform and offers a convenient and efficient way to develop, manage, execute the test cases, and easy to combine with high level test framework
 
 # Solution
-![image-name](https://github.com/Honry/bdd-resources/blob/master/bdd_arch_001.png)
+![BDD-arch](assets/atip/BDD-arch-001.PNG)
 
 ## "behave"
 ["behave is behaviour-driven development, Python style"](http://pythonhosted.org/behave/), and the page of ["comparisons with other tools"](http://pythonhosted.org/behave/comparison.html) shows why we select "behave" as the default BDD tool.
@@ -163,10 +163,10 @@ ATIP source provides a script "tools/set_env.sh" which can help you to setup tho
 * A JSON config file which named "bdd.json for environment vars sharing, a template provided for reference: "atip/tools/bdd.*.json"
 
 ##Example
-![image-name](https://github.com/Honry/bdd-resources/blob/master/example_code_001.png)
+![BDD-example](assets/atip/BDD-example-001.PNG)
 
 # Run Tests
-![image-name](https://github.com/Honry/bdd-resources/blob/master/bdd_flow.png)
+![BDD-following](assets/atip/BDD-following-001.PNG)
 
 * Testkit-lite: Please check testkit-lite project for details
 * Behave: 
