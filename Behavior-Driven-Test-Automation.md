@@ -36,7 +36,7 @@ ATIP(Application Test in Python), a “behave” binding library as the bridge b
 * Basic WebDriver based steps
 * Basic Android UI Automator based steps
 * Environment initialization from config file
-* Environment initialization from test tools/system environment vars
+* Environment initialization from test tools/system environment variables
 * Support Crosswalk on Tizen and Android
 * Crosswalk application launching
 
@@ -145,22 +145,22 @@ Python steps implementations file. In ATIP usage, this file will import the step
 * @step(u'I execute command "{command_line}"')
 
 ## "environment.py"
-Environmental controls. In ATIP usage, you can write the environment initial processes on this file. ATIP provides two templates of "environment.py" for tests developers. One is for WebDriver backend, the other one is for uiautomator backend. These templates support running tests independently by "behave" tool. 
+Environmental controls. In ATIP usage, you can write the environment initial processes on this file. ATIP provides two templates of "environment.py" for tests developers. One is for WebDriver backend, the other is for uiautomator backend. These templates support running tests independently by "behave" tool. 
 
-In WebDriver testing, the template need to know the some test vars, e.g. which device be tested? which test platform? Some WebDriver vars. the vars can be got by following ways: 
+In WebDriver testing, the template need to know the some test variables, e.g. which device be tested? Which test platform? Some WebDriver variables. These variables can be got by following ways: 
 
-* By environment vars:
+* By environment variables:
 
 1. TEST_PLATFORM
 1. DEVICE_ID
 1. CONNECT_TYPE
 1. WEBDRIVER_VARS
 
-In uiautomator testing, only two environment vars are required, "TEST_PLATFORM" and "DEVICE_ID". This allows running uiautomator tests independently without WebDriver.
+In uiautomator testing, only two environment variables are required, "TEST_PLATFORM" and "DEVICE_ID". This allows running uiautomator tests independently without WebDriver.
 
-ATIP source provides a script "tools/set_env.sh" which can help you to setup those environment vars. Especially, the environment.py template can get those environment vars from [Testkit-lite](https://github.com/testkit/testkit-lite) tool automatically:
+ATIP source provides a script "tools/set_env.sh" which can help you to setup those environment variables. Especially, the environment.py template can get those environment variables from [Testkit-lite](https://github.com/testkit/testkit-lite) tool automatically:
 
-* A JSON config file which named "bdd.json for environment vars sharing, a template provided for reference: "atip/tools/bdd.*.json"
+* A JSON config file which named "bdd.json for environment variables sharing, a template provided for reference: "atip/tools/bdd.*.json"
 
 ##Example
 ![BDD-example](assets/atip/BDD-example-001.PNG)
