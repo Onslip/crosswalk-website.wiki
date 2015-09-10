@@ -288,7 +288,9 @@ Now that the forks themselves have been updated, we need to work on the Crosswal
 
     First of all, check if there are entries there that could be removed (for example, there could be an entry saying "Delete the dependency below once we track Chromium >M30"), and remove them.
 
-    After that, `chromium_crosswalk_rev`, `blink_crosswalk_rev` and `v8_crosswalk_rev` need to point to the new SHA1 hashes in chromium-crosswalk, blink-crosswalk and v8-crosswalk, respectively (including the Crosswalk commits that might exist on top of the upstream ones). You can use `git rev-parse HEAD` or `git log` to determine the SHA1 hashes. Additionally, you have to set `blink_upstream_rev`, which is the SVN commit number of the latest upstream Blink commit we are pulling. It can be obtained by running `git log` in blink-crosswalk and checking the line that says something like _git-svn-id: svn://svn.chromium.org/blink/branches/chromium/2311@191638 bbb929c8-8fbe-4397-9dbb-9b2b20218538_. The **191638** part there is the SVN commit number.
+    After that, `chromium_crosswalk_rev`, `blink_crosswalk_rev` and `v8_crosswalk_rev` need to point to the new SHA1 hashes in chromium-crosswalk, blink-crosswalk and v8-crosswalk, respectively (including the Crosswalk commits that might exist on top of the upstream ones). You can use `git rev-parse HEAD` or `git log` to determine the SHA1 hashes.
+
+    **ONLY ON CROSSWALK < 16:** Additionally, you have to set `blink_upstream_rev`, which is the SVN commit number of the latest upstream Blink commit we are pulling. It can be obtained by running `git log` in blink-crosswalk and checking the line that says something like _git-svn-id: svn://svn.chromium.org/blink/branches/chromium/2311@191638 bbb929c8-8fbe-4397-9dbb-9b2b20218538_. The **191638** part there is the SVN commit number.
 
 1. Smoke-test the fork updates.
 
