@@ -56,10 +56,13 @@ gclient sync --nohooks --gclientfile=.gclient-xwalk
 This file is used for remote debugging to work with Crosswalk. It is generated automatically by one hook in `.gclient-xwalk`, but since we do not run hooks we need to call it automatically. The line below is a way to run a single command without having to inspect the file to know `blink_upstream_rev`'s value:
 
 ```sh
-python src/xwalk/tools/upstream_revision.py \
-       -r `python -B -c 'exec(open(".gclient-xwalk").read()); print blink_upstream_rev'` \
-       -o src/xwalk/build/UPSTREAM.blink
+python src/build/util/lastchange.py \
+       --git-svn-go-deeper \
+       --source-dir src/third_party/WebKit \
+       --output src/xwalk/build/UPSTREAM.blink
 ```
+
+Note that this is only possible with Crosswalk >= 16. Previous versions need to use the `tools/upstream_revision.py` script in `src/xwalk`.
 
 ## Create the tarball
 
