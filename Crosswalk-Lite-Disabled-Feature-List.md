@@ -1,15 +1,30 @@
-Crosswalk Lite disable some features on Crosswalk for size reducing purpose:                                                                      
-                                                                                                                                                  
-| Feature                            | Description                    | xwalk PR | chromium PR | blink PR | Reduced size (arm) |                  
-| ---------------------------------- |:------------------------------:|:--------:|:-----------:|:--------:|:-------------------|                  
-| ICU                                | Replace with Java              | [2569](https://github.com/crosswalk-project/crosswalk/pull/2569) | [202](https://github.com/crosswalk-project/chromium-crosswalk/pull/202) | [30](https://github.com/crosswalk-project/blink-crosswalk/pull/30) | 3.5M |    
-| ANGLE                              | Remove, only needed on Windows | [2683](https://github.com/crosswalk-project/crosswalk/pull/2683) | [211](https://github.com/crosswalk-project/chromium-crosswalk/pull/211) | N/A      | 120K |                                                              
-| Web Inspector nor remote debugging | Disalbed                       | [2685](https://github.com/crosswalk-project/crosswalk/pull/2685) | [207](https://github.com/crosswalk-project/chromium-crosswalk/pull/207) | [32](https://github.com/crosswalk-project/blink-crosswalk/pull/32) | 360K |    
-| Experimental QUIC protocol         | Disabled                       | [2686](https://github.com/crosswalk-project/crosswalk/pull/2686) | [212](https://github.com/crosswalk-project/chromium-crosswalk/pull/212) | N/A      | 200K |                                                              
-| FTP protocol                       | Disabled                       | N/A      | [part of 202](https://github.com/crosswalk-project/chromium-crosswalk/pull/202)    | N/A      |11.4K |                                                                                                                   
-| WebRTC and Media streams           | Disabled                       | [2596](https://github.com/crosswalk-project/crosswalk/pull/2596) | [206](https://github.com/crosswalk-project/chromium-crosswalk/pull/206) | [31](https://github.com/crosswalk-project/blink-crosswalk/pull/31) | 1.5M |    
-| WebP                               | Disabled                       | [2670](https://github.com/crosswalk-project/crosswalk/pull/2670) | [210](https://github.com/crosswalk-project/chromium-crosswalk/pull/210) | [35](https://github.com/crosswalk-project/blink-crosswalk/pull/35) | 100K |    
-| XSLT                               | Disabled                       | [2628](https://github.com/crosswalk-project/crosswalk/pull/2628) | [208](https://github.com/crosswalk-project/chromium-crosswalk/pull/208) | [33](https://github.com/crosswalk-project/blink-crosswalk/pull/33) | 90K |     
-| Builtin extensoins(Sysapps, Presentation, LaunchScreen) | Disabled                       | [2844](https://github.com/crosswalk-project/crosswalk/pull/2844) | N/A         | N/A      | 40K |                                                                                                                           
-| Exclued unnessary recouse in pak   | Remove, not used resources     | [2763](https://github.com/crosswalk-project/crosswalk/pull/2763) | [222](https://github.com/crosswalk-project/chromium-crosswalk/pull/222) | [40](https://github.com/crosswalk-project/blink-crosswalk/pull/40) | 150K |    
-| Sync compositing                   | Disabled                       | [2700](https://github.com/crosswalk-project/crosswalk/pull/2700) | [213](https://github.com/crosswalk-project/chromium-crosswalk/pull/213) | N/A      | 20K |
+Crosswalk Lite disable some features on Crosswalk for size reducing purpose:
+
+| Feature                             | Description                    | Reduced size (arm) |
+| ----------------------------------- |:------------------------------:|:-------------------|
+| ICU                                 | Replace with Java              |  3.5M  |
+| Minimum_Resources                   | Remove useless resources       |  212K  |
+| use_optimize_for_size_compile_option| Change building some flags     |  677K  |
+| LZMA compressing                    | Disabled                       |  6M    |
+| WebRTC                              | Disabled                       |  1832K |
+| XSLT                                | Disabled                       |  92K   |
+| WebP                                | Disabled                       |  96K   |
+| ANGLE                               | Disabled                       |  140K  |
+| QUIC protocol                       | Disabled                       |  176K  |
+| Sync Compositor                     | Disabled                       |  28K   |
+| Built-in Extensions                 | Disabled                       |  40K   |
+| Devtools                            | Disabled                       |  424K  |
+| Web Video                           | Defaultly enabled              |  180K  |
+| Web Audio                           | Defaultly enabled              |  300K  |
+| Speech                              | Disabled                       |  120K  |
+| Web Notifications                   | Disabled                       |  68K   |
+| Web CL                              | Disabled                       |  44K   |
+| Indexed DB                          | Disabled                       |  230K  |
+| Web Accessibility                   | Disabled                       |  72K   |
+| Geolocation & Geofencing            | Disabled                       |  26K   |
+| Web Bluetooth                       | Disabled                       |  20K   |
+| Web Database                        | Disabled                       |  38K   |
+| Web MIDI                            | Disabled                       |  26K   |
+| Plugin                              | Disabled                       |  440K   |
+
+For Crosswalk Lite 10, refer to the legacy document [[Crosswalk-Lite-10-Disabled-Feature-List]] 
