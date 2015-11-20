@@ -16,7 +16,7 @@ First of all, you *must* be familiar with Chromium's release process (which is w
   * Blink is also [mirrored in git](https://chromium.googlesource.com/chromium/blink/). git's `master` branch corresponds to `trunk`, branches are in `refs/branch-heads/chromium/<NUMBER>`.
 * Finally, V8's development happens in [git](https://chromium.googlesource.com/v8/v8), with release branches accompanying each Chromium release. For example, Chromium 34 uses V8 from the *3.24* branch. In git, these branches are stored in `refs/branch-heads/<NUMBER>`.
 
-You also need to be familiar with [OmahaProxy](https://omahaproxy.appspot.com/). Understand which row you are supposed to choose and what the columns mean. If you are rebasing Crosswalk's dependencies for a new cycle (ie. you are working on what Crosswalk's `master` branch is going to be based on), you should check the **linux-beta** row in OmahaProxy. Likewise, if you are simply maintaining Crosswalk's stable branch and are thus updating from one Chromium release to another in the _same_ milestone, use the **linux-stable** row. From there you will see which is newest chromium version in specific type of release.  
+You also need to be familiar with [OmahaProxy](https://omahaproxy.appspot.com/). Understand which row you are supposed to choose and what the columns mean. If you are rebasing Crosswalk's dependencies for a new cycle (ie. you are working on what Crosswalk's `master` branch is going to be based on), you should check the **linux-beta** row in OmahaProxy. Likewise, if you are simply maintaining Crosswalk's stable branch and are thus updating from one Chromium release to another in the _same_ milestone, use the **linux-stable** row. From there you will see which is newest chromium version in specific type of release.
 
 Finally, spend some time getting to know git better. Do not follow the instructions below blindly. Specifically, make sure you know how [references](http://git-scm.com/book/en/Git-Internals-Git-References) and [refspecs](http://git-scm.com/book/en/Git-Internals-The-Refspec) work.
 
@@ -89,7 +89,6 @@ Let's start with the dependency deepest down the stack we have: Blink. Most of t
     git reset --hard <SHA1>
     ```
 
-
 1. Rebase existing fork-specific changes in `master` on top of the new `upstream` branch.
 
     1. In the trivial case, we have no fork-specific commits on top of the upstream ones (yay). This means both `master` (and `crosswalk-1/28.0.1500.36`) point to the same commit as `upstream-copy-mine`). Updating `master` should be very simple: just make it point to the same change as the new `upstream` branch. You can check that if there is crosswalk related commits at the top of git log.
@@ -98,8 +97,6 @@ Let's start with the dependency deepest down the stack we have: Blink. Most of t
     git checkout master  # or your new branch
     git reset --hard upstream-copy-mine
     ```
-    
-
 
     1. If we do have commits on top of the upstream ones, we need to check which of them are still relevant and re-apply those which are.
 
