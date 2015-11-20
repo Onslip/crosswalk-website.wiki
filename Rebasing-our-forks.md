@@ -280,9 +280,6 @@ Once everything is working, you can push your chromium-crosswalk and v8-crosswal
 
 ```sh
 # Assuming origin points to git@github.com:crosswalk-project/{chromium,v8}-crosswalk.git
-cd /path/to/chromium-crosswalk/third_party/WebKit
-git push -f origin master
-
 cd /path/to/chromium-crosswalk/v8
 git push -f origin master
 
