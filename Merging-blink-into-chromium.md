@@ -60,7 +60,7 @@ The steps described in this page are mainly based on the following two links:
    git am -i -3 --directory third_party/WebKit /safe/location/*.patch
    ```
 
-1. Follow the [usual rebasing instructions](wiki/Rebasing-our-forks).
+1. Follow the [usual rebasing instructions](Rebasing-our-forks).
 
 1. Make sure you `gclient sync` to sync everything.
 
