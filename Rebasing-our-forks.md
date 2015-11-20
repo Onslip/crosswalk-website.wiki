@@ -275,18 +275,55 @@ After things are working, update Crosswalk's `DEPS.xwalk` and go back to the tes
 
     Rinse and repeat until everything builds, all tests pass and Crosswalk seems to be working.
 
-## Push your changes
+## Push your forks
 Once everything is working, you can push your chromium-crosswalk and v8-crosswalk changes to crosswalk-project if you haven't done so yet.
 
 ```sh
 # Assuming origin points to git@github.com:crosswalk-project/{chromium,v8}-crosswalk.git
 cd /path/to/chromium-crosswalk/v8
-git push -f origin master
+git push -f origin master  # Or your beta/stable branch name.
 
 cd /path/to/chromium-crosswalk
-git push -f origin master
+git push -f origin master  # Or your beta/stable branch name.
 ```
 
 This should not break anything for Crosswalk users, as the SHA1 hashes referenced in the Crosswalk repository are still present in the forks.
 
-Finally, create a **single commit** in Crosswalk that adjusts the code and changes `DEPS.xwalk` and send a pull request.
+## Send a Crosswalk pull request
+By now, you should have verified that all forks are working as expected, and you can submit the final Crosswalk pull request moving Crosswalk to the new Chromium.
+
+1. Make sure you are on top of the tip of the tree. Your Crosswalk branch should be on top of the latest `master` (or `crosswalk-16` etc if you are working on an update to a beta branch).
+    ```sh
+    cd /path/to/src/xwalk
+    git checkout next  # Or whatever your branch name is
+    git fetch origin
+    git rebase origin/master  # Or origin/crosswalk-16 etc
+    ```
+
+1. Check your coding style.
+
+    If you have several commits adjusting Crosswalk to the new Chromium (particularly true if you are working on a new Chromium milestone and are thus working on the `next` branch), you should make sure you have not introduced any coding style regressions. The easiest way to do that is to run the style checker our Trybots run, which unfortunately is located in the Buildbot code itself:
+    ```sh
+    cd /somewhere
+    git clone git@github.com:otcshare/build-infrastructure.git
+    cd /path/to/src/xwalk
+    git checkout next
+    cd /directory/above/src
+    # "master" below should be "crosswalk-16" or whatever the branch you want to target with
+    # your pull request.
+    python /somewhere/build-infrastructure/scripts/slave/xwalk/lint.py --repo=xwalk --base=master
+    ```
+
+1. Create one single, final commit with everything.
+
+    We need to squash all commits that went into Crosswalk into a single one. The reasoning behind that is that if we send a pull request with several commits adapting the code to a new Chromium release, it means that all commits before the last one will result in a broken build. This makes bisecting and reverting insanely difficult. Consequently, it is *very important* that you create a long, detailed commit message explaining what went into during this rebase, things to watch out for, Chromium CLs that resulted in changes. You should also thank people who may have helped you, and mention any JIRA tickets that can be closed with your commit.
+
+    ```sh
+    cd /path/to/src/xwalk
+    # Create a new branch for the squashed commit
+    git checkout -b squashed-next next
+    git rebase -i master  # Or whatever the base branch is
+    # Squash everything, write a nice commit message.
+    ```
+
+1. Send the pull request, wait for the bots, merge and go celebrate!
