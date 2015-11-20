@@ -1,4 +1,4 @@
-As described in our [Release Methodology](Release-methodology) page, Crosswalk follows a release process similar to Chromium's. Part of the release of Crosswalk it involves rebasing our forks of our Blink, Chromium and V8 on top of a certain upstream release.
+As described in our [Release Methodology](Release-methodology) page, Crosswalk follows a release process similar to Chromium's. Part of the release of Crosswalk it involves rebasing our Chromium and V8 forks on top of a certain upstream release.
 
 This article shows how perform these rebases and what pitfalls to look out for, as well as how to update Crosswalk itself once the forks have been rebased.
 
@@ -12,117 +12,27 @@ First of all, you *must* be familiar with Chromium's release process (which is w
   * Releases (canaries, betas, stables etc) are tags in `refs/tags/<RELEASE NUMBER>`.
   * Branches and tags are not fetched by default, contrary to the defaults used by most git projects in the world.
   * `DEPS` is *not* updated in a branch after it is created from `master`. It *is* updated for releases, though (a tagged release simply points to a commit on top of a branch that updates those two files).
-* [Blink's](https://src.chromium.org/viewvc/blink/) development still happens in SVN. trunk (`/trunk`) corresponds to git's `master`, and a branch is created with the same number as the Chromium one when the latter is branched (`/branches/chromium/<NUMBER>`), except that Chromium branches such as *1234_55* do not have a corresponding branch in Blink; all commits to *1234*, *1234_56*, *1234_678* etc in Chromium go to the same branch *1234* in Blink.
-  * Blink is also [mirrored in git](https://chromium.googlesource.com/chromium/blink/). git's `master` branch corresponds to `trunk`, branches are in `refs/branch-heads/chromium/<NUMBER>`.
-* Finally, V8's development happens in [git](https://chromium.googlesource.com/v8/v8), with release branches accompanying each Chromium release. For example, Chromium 34 uses V8 from the *3.24* branch. In git, these branches are stored in `refs/branch-heads/<NUMBER>`.
+* V8's development happens in [git](https://chromium.googlesource.com/v8/v8), with release branches accompanying each Chromium release. For example, Chromium 34 uses V8 from the *3.24* branch. In git, these branches are stored in `refs/branch-heads/<NUMBER>`.
 
 You also need to be familiar with [OmahaProxy](https://omahaproxy.appspot.com/). Understand which row you are supposed to choose and what the columns mean. If you are rebasing Crosswalk's dependencies for a new cycle (ie. you are working on what Crosswalk's `master` branch is going to be based on), you should check the **linux-beta** row in OmahaProxy. Likewise, if you are simply maintaining Crosswalk's stable branch and are thus updating from one Chromium release to another in the _same_ milestone, use the **linux-stable** row. From there you will see which is newest chromium version in specific type of release.
 
 Finally, spend some time getting to know git better. Do not follow the instructions below blindly. Specifically, make sure you know how [references](http://git-scm.com/book/en/Git-Internals-Git-References) and [refspecs](http://git-scm.com/book/en/Git-Internals-The-Refspec) work.
 
-## Branch names in blink-crosswalk, chromium-crosswalk and v8-crosswalk
-When creating new branches or updating existing ones, it is important to pay attention to Crosswalk's branch naming conventions for the forks. They apply to all our forks (blink-crosswalk, chromium-crosswalk and v8-crosswalk).
+## Branch names in chromium-crosswalk and v8-crosswalk
+When creating new branches or updating existing ones, it is important to pay attention to Crosswalk's branch naming conventions for the forks. They apply to all our forks (chromium-crosswalk and v8-crosswalk).
 
 The most basic distinction is between the `master` and the `crosswalk-*` branches:
 * `master`, as usual in a git-based workflow, is the current development branch and the one everyone works on at the moment. It corresponds to the fork versions Crosswalk's `master` branch is using.
-* When rebasing to track a different release, the previous branch should be backed up and preserved as `crosswalk-<version>/<release_number>`. For example, `crosswalk-1/28.0.1500.36` corresponds to all the commits we made to chromium-crosswalk (or blink-crosswalk) while we were tracking Chromium's 28.0.1500.36 release.
+* When rebasing to track a different release, the previous branch should be backed up and preserved as `crosswalk-<version>/<release_number>`. For example, `crosswalk-1/28.0.1500.36` corresponds to all the commits we made to chromium-crosswalk and v8-crosswalk while we were tracking Chromium's 28.0.1500.36 release.
 
 In other words, `crosswalk-<version>/<release_number>` simply contains a certain number of commits made by Crosswalk contributors on top of an upstream branch.
 
-## Rebasing blink-crosswalk
-Let's start with the dependency deepest down the stack we have: Blink. Most of the time, rebasing Blink should be trivial: not only are fork-specific commits discouraged in general, but Blink normally serves Crosswalk's purposes just fine without requiring any changes from our part.
-
-1. Fork blink-crosswalk.
-
-    In case this was not obvious, make sure you have your own fork of the blink-crosswalk both for experimenting and also for submitting pull requests and exercising the bots. Do **NOT** push your changes directly to `crosswalk-project/blink-crosswalk.git` directly without testing and talking to people first!
-
-    Also, do not forget to add your remote to your checkout if you have not done so yet:
-    ```sh
-    cd third_party/WebKit
-    git remote add my-fork git@github.com:myusername/blink-crosswalk.git
-    ```
-
-1. Back up the existing `master` branch.
-
-    As mentioned above, since the `master` branch is going to have its history changed, it must be backed up into a history branch first. For example, if we are currently tracking Chromium release 28.0.1500.36, a branch called `crosswalk-1/28.0.1500.36` must be created. You can find that in `src/chrome/VERSION` (in chromium-crosswalk). You can check the Crosswalk version from `src/xwalk/VERSION`.
-    If you track master:
-    ```sh
-    git fetch origin
-    git reset --hard origin/master # if someone is rebased after you last one.
-    git branch crosswalk-1/28.0.1500.36 origin/master
-    git push my-fork crosswalk-1/28.0.1500.36
-    ```
-    If you track a beta/stable branch, backup branch is already there, but you have to create a branch for the new version:
-    ```sh
-    git fetch origin
-    # Checkout newest commit
-    git branch crosswalk-12/41.0.2272.101 origin/crosswalk-12/41.0.2272.74
-    # No need to push yet, if you do so you have to force push later.
-    ```
-
-1. Fetch the new Blink branch and create a new `upstream` branch.
-
-    This use of `git fetch` is a bit unusual:
-    ```sh
-    git fetch https://chromium.googlesource.com/chromium/blink.git +branch-heads/chromium/<BUILD_NUM:1599>:upstream-copy-mine
-    ```
-    A new local branch called `upstream-copy-mine` should now exist and be visible if you call `git branch`.
-
-1. Determine the new Blink branch and revision that are going to be used.
-
-    Let us assume we are working on Crosswalk's development branch (`master`). We look at the proper row (linux-beta) in OmahaProxy, and determine its version number is **30.0.1599.66**. From this we can figure out the branch version used **1599**.
-
-    You need to check out the correct revision for Blink and Chromium in the *_release_* `DEPS` file (ie. [/releases/31.0.1650.12/DEPS](https://chromium.googlesource.com/chromium/src/+/31.0.1650.12/DEPS)). In this file, we can see the following snippet:
-
-
-    ```python
-    # ...
-    'src/third_party/WebKit':
-     (Var("git.chromium.org")) + '/chromium/blink.git@59c766688e9de7eecb38047114f22801088d7d24',
-    # ...
-    ```
-    This means Blink needs to be at revision **59c766688e9de7eecb38047114f22801088d7d24**.
-
-    As the same branch can be used for more than one release, the commit at the tip of the branch might not be the one corresponding to the release we want. If it's different then reset to it:
-    ```sh
-    git checkout upstream-copy-mine
-    git reset --hard <SHA1>
-    ```
-
-1. Rebase existing fork-specific changes in `master` on top of the new `upstream` branch.
-
-    1. In the trivial case, we have no fork-specific commits on top of the upstream ones (yay). This means both `master` (and `crosswalk-1/28.0.1500.36`) point to the same commit as `upstream-copy-mine`). Updating `master` should be very simple: just make it point to the same change as the new `upstream` branch. You can check that if there is crosswalk related commits at the top of git log.
-    If you track master
-    ```sh
-    git checkout master  # or your new branch
-    git reset --hard upstream-copy-mine
-    ```
-
-    1. If we do have commits on top of the upstream ones, we need to check which of them are still relevant and re-apply those which are.
-
-        This process involves some manual work. Use `git log` and any other tools at your disposal to study the Crosswalk-specific commits we have. In some cases, their commit messages say "this commit will not be needed once we rebase", or "this commit is only necessary until release XX.YY". Take note of them, because they will probably not be needed anymore. After that, use `git rebase -i` to rebase our commits on top of the new branch. It will try to add a lot of previous Chromium commits as well, so you need to remove a handful of lines (anything before the first Crosswalk-specific commit belongs to the previous Chromium branch and must be removed) and check which commits should actually be added.
-
-        Note that there some manual effort is required here: there are likely going to be a lot of conflicts, so you need to check the commits, remove some and adjust some others. Also note that the automatic merge commits from GitHub will be lost.
-        ```sh
-        git checkout master #or your new branch
-        git rebase -i upstream-copy-mine # Choose the right commits, resolve conflicts.
-        ```
-
-1. Push your new branches to your fork.
-
-    Your new commits will have to be tested with Crosswalk (and Chromium) later, so you need to push them to your fork first.
-    ```sh
-    git push -f my-fork master
-    ```
-
 ## Rebasing v8-crosswalk
-The rebasing process for v8-crosswalk is very similar to the one for blink-crosswalk. The differences are in some branch names upstream, and we always carry the SIMD.js patches on top of upstream.
-
-The parts of the process that are similar to blink-crosswalk have shorter descriptions here. Please refer to the blink-crosswalk section for more detailed explanations of each step. It's not possible to emphasize enough how important it is not to follow the steps blindly, so read up and understand what is going on first.
+Let's start with v8-crosswalk, which is the lowest layer of dependency we need to take care of. Most of the time, rebasing V8 should be trivial: not only are fork-specific commits discouraged in general, but V8 normally serves Crosswalk's purposes just fine without requiring any changes from our part.
 
 1. Fork v8-crosswalk.
 
-    Once again, fork the repository if you haven't done it yet, and **DO NOT** push your changes directly to `crosswalk-project/v8-crosswalk.git` directly without testing and talking to people first!
+    In case this was not obvious, make sure you have your own fork of the v8-crosswalk both for experimenting and also for submitting pull requests and exercising the bots. Do **NOT** push your changes directly to `crosswalk-project/v8-crosswalk.git` directly without testing and talking to people first!
 
     And, if you haven't done so, add your remote to your checkout:
     ```sh
@@ -130,25 +40,27 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
     git remote add my-fork git@github.com:myusername/v8-crosswalk.git
     ```
 
-1. Back up the existing `master` branch.
-
-    Assuming we are currently tracking Chromium release 40.0.2214.28:
-    ```sh
-    git fetch origin
-    git reset --hard origin/master
-    git branch crosswalk-11/40.0.2214.28 origin/master
-    git push my-fork crossalk-11/40.0.2214.28
-    ```
-    or with stable etc:
-    ```sh
-    git fetch origin
-    #get latest
-    git branch crosswalk-11/40.0.2214.28 crosswalk-11/40.0.2200.2
-    ```
-
 1. Determine the new Chromium branch and revision that are going to be used.
 
     Assuming we are tracking **linux-beta** and it is now at release **40.0.2214.69**: the _v8 version_ column in OmahaProxy says the version number is **3.30.33.13**, so the V8 tag we are interested in is called **3.30.33.13**.
+
+1. Back up the existing `master` branch.
+
+    As mentioned above, since the `master` branch is going to have its history changed, it must be backed up into a history branch first. For example, if we are currently tracking Chromium release 40.0.2214.28, a branch called `crosswalk-11/40.0.2214.28` must be created. You can find the Chromium version number in `src/chrome/VERSION` (i.e. in chromium-crosswalk). You can check the Crosswalk version in `src/xwalk/VERSION`.
+
+    Assuming we are currently tracking Chromium release 40.0.2214.28 in master:
+    ```sh
+    git fetch origin
+    git reset --hard origin/master  # Make sure you are at the tip of the tree.
+    git branch crosswalk-11/40.0.2214.28 origin/master
+    git push my-fork crossalk-11/40.0.2214.28
+    ```
+
+    If you track a beta/stable branch, the backup branch is already there, but you have to create a branch for the new version (let's assume the new version is **40.0.2214.69** as mentioned above):
+    ```sh
+    git fetch origin
+    git branch crosswalk-11/40.0.2214.69 crosswalk-11/40.0.2214.28
+    ```
 
 1. Fetch the new V8 branch and create a new `upstream` branch.
 
@@ -158,7 +70,7 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
 
     Verify the new branch `upstream-copy-mine` has been created by running `git branch`.
 
-    You need to check the correct SHA1 hash for V8 in the *_release_* `DEPS` file (ie. [chromium/src/+/40.0.2214.69/DEPS](https://chromium.googlesource.com/chromium/src/+/40.0.2214.69/DEPS)). In this file, we can see the following snippet:
+    It is always a good idea to double-check that the SHA1 hash of `upstream-copy-mine` matches the V8 hash specified in Chromium's `DEPS` file. Since we have not updated our chromium-crosswalk checkout yet, you can check the hash online in chromium.googlesource.com. For example, you can see the `DEPS` file for the 40.0.2214.69 release here: [chromium/src/+/40.0.2214.69/DEPS](https://chromium.googlesource.com/chromium/src/+/40.0.2214.69/DEPS). In this file, we can see the following snippet:
     ```python
     # ...
     'src/v8':
@@ -173,15 +85,20 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
 
 1. Rebase existing fork-specific changes in `master` on top of the new `upstream` branch.
 
-    1. In the trivial case (ie. we have no commits on top of upstream):
+    1. In the trivial case, we have no fork-specific commits on top of the upstream ones (yay). This means both `master` (or `crosswalk-11/40.0.2214.69` if you are not working on master) and `crosswalk-11/40.0.2214.28` point to the same commit as `upstream-copy-mine`). Updating `master` should be very simple: just make it point to the same change as the new `upstream` branch. You can check that if there is crosswalk related commits at the top of git log.
     ```sh
-    git checkout master #or your specifig
+    git checkout master  # or crosswalk-XY/<number>, if you are not working on master
     git reset --hard upstream-copy-mine
     ```
 
-    1. If we do have commits of our own, use `git log` to check if some of the commit messages say certain commits can be safely removed when moving to a newer V8 release, then rebase:
+    1. If we do have commits on top of the upstream ones, we need to check which of them are still relevant and re-apply those which are.
+
+        This process involves some manual work. Use `git log` and any other tools at your disposal to study the Crosswalk-specific commits we have. In some cases, their commit messages say "this commit will not be needed once we rebase", or "this commit is only necessary until release XX.YY". Take note of them, because they will probably not be needed anymore. After that, use `git rebase -i` to rebase our commits on top of the new branch. It will try to add a lot of previous Chromium commits as well, so you need to remove a handful of lines (anything before the first Crosswalk-specific commit belongs to the previous Chromium branch and must be removed) and check which commits should actually be added.
+
+        Note that there some manual effort is required here: there can be merge conflicts, so you need to check the commits, remove some and adjust some others. Also note that the automatic merge commits from GitHub will be lost.
+
     ```sh
-    git checkout master # or your specifig
+    git checkout master  # or crosswalk-XY/<number>, if you are not working on master
     git rebase -i upstream-copy-mine # Choose the right commits, resolve conflicts.
     ```
 
@@ -192,9 +109,9 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
     ```
 
 ## Rebasing chromium-crosswalk
-Again, the rebasing process for chromium-crosswalk is very similar to the one for blink-crosswalk. The differences are in some branch names upstream, the fact that it is much more likely that we have commits on top of the upstream ones than for blink-crosswalk and, most importantly, we rebase on top of a **tag** instead of a branch.
+The rebasing process for chromium-crosswalk is very similar to v8-crosswalk's. The differences are in some branch names upstream and the fact that it is much more likely that we have commits on top of the upstream ones.
 
-The parts of the process that are similar to blink-crosswalk have shorter descriptions here. Please refer to the blink-crosswalk section for more detailed explanations of each step. It's not possible to emphasize enough how important it is not to follow the steps blindly, so read up and understand what is going on first.
+The parts of the process that are similar to v8-crosswalk have shorter descriptions here. Please refer to the v8-crosswalk section for more detailed explanations of each step. It's not possible to emphasize enough how important it is not to follow the steps blindly, so read up and understand what is going on first.
 
 1. Fork chromium-crosswalk.
 
@@ -205,33 +122,32 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
     git remote add my-fork git@github.com:myusername/chromium-crosswalk.git
     ```
 
+1. Determine the new Chromium release that is going to be used.
+
+    Assuming we are tracking **linux-beta** and it is now at release **40.0.2214.69**. This is the tag/release we will rebase onto. Chromium's git repository uses tags a bit differently than most git projects: while most project use a tag to refer to a commit part of a certain branch and can be accessed by traversing this branch, Chromium's release tags point to a single commit descending from a branch but not referenced by it. The sole purpose of this commit is to update `DEPS` so that Chromium's dependencies are at the correct revisions.
+
+    In other words: looking at the "2214" part of **40.0.2214.69**, it is possible to see that it comes from the branch **2214**. In git, it means one can fetch and follow `refs/branch-heads/2214` containing all commits from master that have been merged into the 1599 branch, but with an outdated `DEPS` file. The tag `refs/tags/40.0.2214.69`, on the other hand, points to a commit fixing `DEPS` that is a direct child of the commit in `refs/branch-heads/2214` but is **not** part of that branch.
+
 1. Back up the existing `master` branch.
 
-    Assuming we are currently tracking Chromium release 28.0.1500.36:
+    Assuming we are currently tracking Chromium release 40.0.2214.28:
     ```sh
     git fetch origin
     git reset --hard origin/master
-    git branch crosswalk-1/28.0.1500.36 origin/master
-    git push my-fork crosswalk-1/28.0.1500.36
+    git branch crosswalk-11/40.0.2214.28 origin/master
+    git push my-fork crosswalk-11/40.0.2214.28
     ```
 
-    or with stable etc:
+    If you track a beta/stable branch, the backup branch is already there, but you have to create a branch for the new version (let's assume the new version is **40.0.2214.69** as mentioned above):
     ```sh
     git fetch origin
-    #get latest
-    git branch crosswalk-11/40.0.2214.28 crosswalk-11/40.0.2200.2
+    git branch crosswalk-11/40.0.2214.69 crosswalk-11/40.0.2214.28
     ```
-
-1. Determine the new Chromium release that is going to be used.
-
-    Assuming we are tracking **linux-beta** and it is now at release **30.0.1599.66**. This is the tag/release we will rebase onto. Chromium's git repository uses tags a bit differently than most git projects: while most project use a tag to refer to a commit part of a certain branch and can be accessed by traversing this branch, Chromium's release tags point to a single commit descending from a branch but not referenced by it. The sole purpose of this commit is to update `DEPS` so that Chromium's dependencies are at the correct revisions.
-
-    In other words: looking at the "1599" part of **30.0.1599.66**, it is possible to see that it comes from the branch **1599**. In git, it means one can fetch and follow `refs/branch-heads/1599` containing all commits from master that have been merged into the 1599 branch, but with an outdated `DEPS` file. The tag `refs/tags/30.0.1599.66`, on the other hand, points to a commit fixing `DEPS` that is a direct child of the commit in `refs/branch-heads/1599` but is **not** part of that branch.
 
 1. Fetch the new Chromium tag and create a new `upstream` branch.
 
     ```sh
-    git fetch https://chromium.googlesource.com/chromium/src.git +refs/tags/30.0.1599.66:upstream-copy-mine
+    git fetch https://chromium.googlesource.com/chromium/src.git +refs/tags/40.0.2214.69:upstream-copy-mine
     ```
 
     Verify the new branch `upstream-copy-mine` has been created by running `git branch`.
@@ -244,7 +160,7 @@ The parts of the process that are similar to blink-crosswalk have shorter descri
     git reset --hard upstream-copy-mine
     ```
 
-    1. If we do have commits of our own, use `git log` to check if some of the commit messages say certain commits can be safely removed when moving to a newer Chromium release, for examble version update commits for DEPS file , then rebase:
+    1. If we do have commits of our own, use `git log` to check if some of the commit messages say certain commits can be safely removed when moving to a newer Chromium release. For example, the first commit, which says _"Publish DEPS for Chromium XXX"_, should always be skipped:
     ```sh
     git checkout master
     git rebase -i upstream-copy-mine # Choose the right commits, resolve conflicts.
@@ -279,11 +195,11 @@ Now that the forks themselves have been updated, we need to work on the Crosswal
 
 1. Update `DEPS.xwalk`.
 
-    This should not require many explanations: it is the file used to generate `.gclient-xwalk` and determines where we fetch Blink, Chromium and V8 from and at what revision.
+    This should not require many explanations: it is the file used to generate `.gclient-xwalk` and determines where we fetch Chromium and V8 from and at what revision.
 
     First of all, check if there are entries there that could be removed (for example, there could be an entry saying "Delete the dependency below once we track Chromium >M30"), and remove them.
 
-    After that, `chromium_crosswalk_rev`, `blink_crosswalk_rev` and `v8_crosswalk_rev` need to point to the new SHA1 hashes in chromium-crosswalk, blink-crosswalk and v8-crosswalk, respectively (including the Crosswalk commits that might exist on top of the upstream ones). You can use `git rev-parse HEAD` or `git log` to determine the SHA1 hashes.
+    After that, `chromium_crosswalk_rev` and `v8_crosswalk_rev` need to point to the new SHA1 hashes in chromium-crosswalk and v8-crosswalk, respectively (including the Crosswalk commits that might exist on top of the upstream ones). You can use `git rev-parse HEAD` or `git log` to determine the SHA1 hashes.
 
     **ONLY ON CROSSWALK < 16:** Additionally, you have to set `blink_upstream_rev`, which is the SVN commit number of the latest upstream Blink commit we are pulling. It can be obtained by running `git log` in blink-crosswalk and checking the line that says something like _git-svn-id: svn://svn.chromium.org/blink/branches/chromium/2311@191638 bbb929c8-8fbe-4397-9dbb-9b2b20218538_. The **191638** part there is the SVN commit number.
 
@@ -360,10 +276,10 @@ After things are working, update Crosswalk's `DEPS.xwalk` and go back to the tes
     Rinse and repeat until everything builds, all tests pass and Crosswalk seems to be working.
 
 ## Push your changes
-Once everything is working, you can push your blink-crosswalk, chromium-crosswalk and v8-crosswalk changes to crosswalk-project if you haven't done so yet.
+Once everything is working, you can push your chromium-crosswalk and v8-crosswalk changes to crosswalk-project if you haven't done so yet.
 
 ```sh
-# Assuming origin points to git@github.com:crosswalk-project/{blink,chromium,v8}-crosswalk.git
+# Assuming origin points to git@github.com:crosswalk-project/{chromium,v8}-crosswalk.git
 cd /path/to/chromium-crosswalk/third_party/WebKit
 git push -f origin master
 
