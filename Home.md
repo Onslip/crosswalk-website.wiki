@@ -43,6 +43,7 @@ If you have any question on how to use Crosswalk you can ask on IRC. On freenode
 * [Creating a Crosswalk tarball](wiki/Create-Crosswalk-tarball)
 * [[Crosswalk branching instructions]]
 * [[Rebasing our forks]]
+* [[Merging blink into chromium]]
 
 ## For QA
 * [[Crosswalk testing home]]
