@@ -28,16 +28,6 @@ For example, if version 11.40.277.0 is to be promoted, your checkout must be at 
    git push crosswalk-11/40.0.2214.28
    ```
 
-1. Create a new **blink-crosswalk** branch.
-   * Make sure the commit your blink-crosswalk is at corresponds to the right hash (`blink_crosswalk_rev` in `src/xwalk/DEPS.xwalk`).
-   * Create the new branch.
-   ```sh
-   # Assuming you are at the right commit (see above)
-   cd src/third_party/WebKit
-   git branch crosswalk-11/40.0.2214.28  # "40.0.2214.28" comes from src/chrome/VERSION.
-   git push crosswalk-11/40.0.2214.28
-   ```
-
 1. Create a new **v8-crosswalk** branch.
    * Make sure the commit your v8-crosswalk is at corresponds to the right hash (`v8_crosswalk_rev` in `src/xwalk/DEPS.xwalk`).
    * Create the new branch.
