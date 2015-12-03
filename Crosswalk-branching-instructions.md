@@ -77,9 +77,7 @@ For example, if version 11.40.277.0 is to be promoted, your checkout must be at 
    cd src/xwalk
    git checkout master
    $EDITOR VERSION
-   $EDITOR packaging/crosswalk-bin.spec
-   $EDITOR packaging/crosswalk-libs.spec
-   git add VERSION packaging/*.spec
+   git add VERSION
    git commit -m 'Bump major version to 12.'
    git push origin master
    ```
