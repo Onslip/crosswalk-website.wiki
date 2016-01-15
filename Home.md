@@ -30,7 +30,7 @@ or [Contribute](https://crosswalk-project.org/contribute).
 If you have any question on how to use Crosswalk you can ask on IRC. On freenode.net, we hang out on the #crosswalk channel.
 
 ## For Developers
-* [Intent to Implement](https://crosswalk-project.org/#contribute/contributing-code/Declare-your-%22intent-to-implement%22)
+* [Intent to Implement](https://crosswalk-project.org/contribute/contributing-code.html)
 * [Crosswalk and downstream Chromium](wiki/Downstream-Chromium)
 * [Development Mailing List (only about development of Crosswalk itself)](https://lists.crosswalk-project.org/mailman/listinfo/crosswalk-dev)
 * [Development Tasks](wiki/Development-Tasks)
