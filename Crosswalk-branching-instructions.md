@@ -38,14 +38,6 @@ For example, if version 11.40.277.0 is to be promoted, your checkout must be at 
    git push crosswalk-11/40.0.2214.28
    ```
 
-1. Create a new [**crosswalk-cordova-android**](https://github.com/crosswalk-project/crosswalk-cordova-android) branch.
-   ```sh
-   cd /path/to/crosswalk-cordova-android
-   # Check out master, make sure you are at the latest commit.
-   git branch crosswalk-11
-   git push origin crosswalk-11
-   ```
-
 1. Update the value of `CROSSWALK_BRANCH_BETA` in the `bin/build-release.sh` script in the **master** branch.
    * Clone the crosswalk-canary-management repository (talk to the release team to find out how).
    * Create a new beta branch.
