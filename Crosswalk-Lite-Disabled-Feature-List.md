@@ -13,7 +13,7 @@ Crosswalk Lite disable some features on Crosswalk for size reducing purpose:
 | QUIC protocol                       | Disabled                       |  176K  |
 | Sync Compositor                     | Disabled                       |  28K   |
 | Built-in Extensions                 | Disabled                       |  40K   |
-| Devtools                            | Disabled                       |  424K  |
+| Devtools                            | Defaultly enabled              |  424K  |
 | Web Video                           | Defaultly enabled              |  180K  |
 | Web Audio                           | Defaultly enabled              |  300K  |
 | Speech                              | Disabled                       |  120K  |
