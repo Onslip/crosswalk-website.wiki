@@ -1,4 +1,4 @@
-# Crosswalk Release Dates and Release Notes
+# Crosswalk Release Dates
 
 As described in the [Release Methodology](release-methodology) 
 page, Crosswalk follows a six week release cadence. The dates below call out when the release enters into the stabilization track, and when it is scheduled to be released.
