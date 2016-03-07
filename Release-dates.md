@@ -8,7 +8,7 @@ page, Crosswalk follows a six week release cadence. The dates below call out whe
 | Crosswalk Release | Chromium Version | Beta Branch Point | Stable Release |
 | :---: | :---: | --- | ---- |
 | 18 | 48 | Jan 24th, 2016 | Mar 13th, 2016 |
-| 19 | 49 | March 6th, 2016 | Apr 24th, 2016 |
+| 19 | 49 | March 18th, 2016 | Apr 24th, 2016 |
 | 20 | 50 | Apr 17th, 2016 | Jun 5th, 2016 |
 | 21 | 51 | May 29th, 2016 | July 17th, 2016 |
 
