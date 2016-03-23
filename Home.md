@@ -53,6 +53,8 @@ If you have any question on how to use Crosswalk you can ask on IRC. On freenode
 * [[Crosswalk test result indicators]]
 * [[Crosswalk WebDriver]]
 * [Crosswalk WebDriver based Web test automation] (wiki/WebDriver-Based-Web-Test-Automation)
+* [Crosswalk Test Execution Tool: Testkit-lite] (https://github.com/testkit/testkit-lite/wiki/Testkit-lite)
+* [Testing Crosswalk on Windows With Testkit-lite] (https://github.com/testkit/testkit-lite/wiki/Testkit-lite-for-Windows-Device-Solution)
 
 ## Crosswalk's infrastructure
 * [Testing Framework](wiki/Crosswalk-testing-framework)
