@@ -27,6 +27,14 @@ The most basic distinction is between the `master` and the `crosswalk-*` branche
 
 In other words, `crosswalk-<version>/<release_number>` simply contains a certain number of commits made by Crosswalk contributors on top of an upstream branch.
 
+## A special note about chromium-crosswalk backports
+
+Sometimes, we need to backport Chromium commits that are not present in the Chromium branch we are tracking (it may have been landed only in master, for example). In this case, we create a backport commit with `git cherry-pick` or `git format-patch/git am`. The actual tool you use does not matter, but in general the backport retains the same commit message, with "[Backport]" prepended to the first line. In other words, _"PRESUBMIT: Determine checkperms.py's path using input\_api"_ becomes _"[Backport] PRESUBMIT: Determine checkperms.py's path using input\_api"_.
+
+The important thing to note is that **these backport commits MUST NOT contain the "Cr-Commit-Position" line from the original commit message** due to a limitation in how the `lastchange.py` Chromium script determines the latest upstream commit hash: if a backport contains a "Cr-Commit-Position" line, `lastchange.py` will think this is the latest upstream Chromium commit in the repository. This hash (which does not exist upstream) is later used by the DevTools code to retrieve HTML/CSS/JS resources for the remote debugger, which obviously fails.
+
+Bottomline: always make sure the last commit to contain a "Cr-Commit-Position" line is actually from upstream (generally, "Publish DEPS for Chromium xyz").
+
 ## Rebasing v8-crosswalk
 Let's start with v8-crosswalk, which is the lowest layer of dependency we need to take care of. Most of the time, rebasing V8 should be trivial: not only are fork-specific commits discouraged in general, but V8 normally serves Crosswalk's purposes just fine without requiring any changes from our part.
 
