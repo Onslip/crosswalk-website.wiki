@@ -219,41 +219,6 @@ Now that the forks themselves have been updated, we need to work on the Crosswal
 
     There is nothing too special above, you just need to tell `gclient` to fetch the new dependencies, build content shell and then run it to verify everything is working. The exact way you build the `content_shell` target (with `ninja` or with `make` etc) is irrelevant. Building in debug mode is recommended in order to build assertions and other parts of the code ignored in a release build.
 
-### Ozone-Wayland and Chromium
-A big difference between Chromium and the other forks is that another project also needs to be taken into account when rebasing it: [Ozone-Wayland](https://github.com/01org/ozone-wayland), which is used to build Crosswalk for Wayland.
-
-One must always make sure that Chromium and Crosswalk build and run correctly with Ozone-Wayland. This is normally not a problem when updating versions within the same Chromium milestone (ie. from 35.0.1916.114 to 35.0.1916.120), but it usually requires some attention otherwise. Ozone-Wayland has a public [release schedule](https://github.com/01org/ozone-wayland/wiki/Releasing) which lists the branches being worked on and which Chromium milestones they correspond to.
-
-An important thing to mention is that Ozone-Wayland has a certain number of patches in `src/ozone/patches` that may need to be applied to chromium-crosswalk itself. Always make sure the patches in chromium-crosswalk match the ones in Ozone-Wayland (since they can change when Ozone-Wayland starts tracking a different Chromium version).
-
-The first and simplest test is just verifying if any change actually needs to be done, which amounts to building Crosswalk for Wayland instead of X11:
-
-1. Install Wayland and Weston on your system.
-
-1. Update your `GYP_DEFINES` as per setup instructions on [Ozone-Wayland](https://github.com/01org/ozone-wayland) page.
-
-1. Configure and build Crosswalk:
-
-    ```sh
-    cd src
-    ./xwalk/gyp_xwalk
-    ninja -C out/Release xwalk  # Not xwalk_builder!
-    ```
-
-1. Check that it works:
-
-    ```sh
-    cd src
-    weston &
-    ./out/Release/xwalk http://google.com
-    ```
-
-If you are able to see Crosswalk running inside your Weston instance, everything is fine and your work is done.
-
-If building or running Crosswalk fails, make sure there isn't another Ozone-Wayland branch tracking your milestone, or that there aren't additional commits in the branch you are using that fixes your issues. If that is the case, just adjust the commit has in Crosswalk's `DEPS.xwalk` and go back to the tests described above. In any of those cases, make sure the patches in `src/ozone/patches` that are relevant to Crosswalk are properly applied in chromium-crosswalk. Particularly, make sure the versions in chromium-crosswalk are in sync with the ones in Ozone-Wayland.
-
-In case no existing commit fixes your issues, you will need to fix Ozone-Wayland for your branch and coordinate with the Ozone-Wayland team (Kalyan Kondapally and Joone Hur). Build problems are normally caused by changes in the Chromium code (changes in method signatures, files being moved around etc). Runtime crashes can be debugged by building Content Shell or Crosswalk in Debug mode and later calling GDB (`gdb --args ./out/Debug/xwalk --single-process foo.html`).
-
 After things are working, update Crosswalk's `DEPS.xwalk` and go back to the tests described above.
 
 1. Try building Crosswalk and its tests.
