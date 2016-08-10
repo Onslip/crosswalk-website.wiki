@@ -10,9 +10,12 @@ Release notes (features, API changes, bugs) are here: [Crosswalk Project Release
 | Crosswalk Release | Chromium Version | Beta Branch Point | Stable Release |
 | :---: | :---: | --- | ---- |
 | 18 | 48 | Feb 4th, 2016 | Mar 21st, 2016 |
-| 19 | 49 | March 18th, 2016 | May 9th, 2016 |
-| 20 | 50 | May 6th, 2016 | Jun 20th, 2016 |
-| 21 | 51 | June 17th, 2016 | Aug 1st, 2016 |
+| 19 | 49 | April 18th, 2016 | June 22nd, 2016 |
+| 20 | 50 | May 31st, 2016 | July 28th, 2016 |
+| 21 | 51 | July 12th, 2016 | Aug 22nd, 2016 |
+| 22 | 52 | Aug 19th, 2016 | Oct 3rd, 2016 |
+| 23 | 53 | Sep 30th, 2016 | Nov 14th, 2016 |
+| 24 | 54 | Nov 11th, 2016 | Jan 9th, 2017 |
 
 ###2015
 
