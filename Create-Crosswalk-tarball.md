@@ -31,7 +31,7 @@ $ git reset --hard <the hash you want>
 $ cd ../..
 ```
 
-You can find out the value of _"<the has you want>"_ by using `git log`, for example.
+You can find out the value of _"\<the hash you want>"_ by using `git log`, for example.
 
 ## Generate .gclient-xwalk
 
