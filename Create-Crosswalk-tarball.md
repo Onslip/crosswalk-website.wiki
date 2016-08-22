@@ -57,12 +57,12 @@ This file is used for remote debugging to work with Crosswalk. It is generated a
 
 ```sh
 python src/build/util/lastchange.py \
-       --git-svn-go-deeper \
+       --git-hash-only \
        --source-dir src/third_party/WebKit \
        --output src/xwalk/build/UPSTREAM.blink
 ```
 
-Note that this is only possible with Crosswalk >= 16. Previous versions need to use the `tools/upstream_revision.py` script in `src/xwalk`.
+Note that this is only possible with Crosswalk >= 17. Versions prior to Crosswalk 16 need to use the `tools/upstream_revision.py` script in `src/xwalk`, while Crosswalk 16 itself needs `--git-svn-go-deeper` instead of `--git-hash-only`. If in doubt, take a look at the respective hook in `src/xwalk/DEPS.xwalk`.
 
 ## Create the tarball
 
