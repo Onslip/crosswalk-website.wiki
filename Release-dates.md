@@ -3,7 +3,7 @@
 As described in the [Release Methodology](release-methodology) 
 page, Crosswalk follows a six week release cadence. The dates below call out when the release enters into the stabilization track, and when it is scheduled to be released.
 
-Release notes (features, API changes, bugs) are here: [Crosswalk Project Release Notes](https://github.com/crosswalk-project/crosswalk/blob/master/RELEASENOTES.md)
+Release notes (features, API changes, bugs) are here: [Crosswalk Project Release Notes](https://crosswalk-project.org/documentation/release-notes.html)
 
 ###2016
 
