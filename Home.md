@@ -25,7 +25,6 @@ or [Contribute](https://crosswalk-project.org/contribute).
 * [In App Purchase API documentation] (wiki/in-app-purchase)
 * [The Usage of Package Tools] (wiki/the-usage-of-package-tools)
 * [Third Party Tools and Resources] (wiki/third-party-tools-and-resources)
-* [[Crosswalk Project Lite]]
 
 If you have any question on how to use Crosswalk you can ask on IRC. On freenode.net, we hang out on the #crosswalk channel.
 
